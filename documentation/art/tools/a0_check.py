@@ -6,6 +6,7 @@ usage: python a0_check.py <layers_dir> <env_fx_dir> <out.png> [title]"""
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 L, E, OUT = sys.argv[1:4]; TITLE = sys.argv[4] if len(sys.argv) > 4 else "A0 rig test"
+COMBOS_FILE = sys.argv[5] if len(sys.argv) > 5 else None   # optional JSON: [[label, [layers...]], ...]
 F = lambda s, b=False: ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if b else ''}.ttf", s)
 lay = lambda n: Image.open(f"{L}/{n}.png").convert("RGBA")
 ARM, HELM = "armor_body_castilian_breastplate_01", "helmet_castilian_morion_01"
@@ -17,6 +18,7 @@ COMBOS = [
  ("2H arquebus + helmet", ["body_male_01", ARM, "head_01", "beard_full_01", "hair_short_01", HELM, "weapon_arquebus_01"]),
  ("2H, no helmet", ["body_male_01", ARM, "head_02", "hair_short_01", "weapon_arquebus_01"]),
 ]
+if COMBOS_FILE: COMBOS = [tuple(c) for c in json.load(open(COMBOS_FILE))]
 if not os.path.exists(f"{L}/head_02.png"):   # only one head painted: reuse it
     COMBOS = [(l, [("head_01" if n == "head_02" else n) for n in ns]) for l, ns in COMBOS]
 COMBOS = [c for c in COMBOS if all(os.path.exists(f"{L}/{n}.png") for n in c[1])]

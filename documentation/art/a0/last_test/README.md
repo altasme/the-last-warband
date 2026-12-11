@@ -1,0 +1,26 @@
+# A0 last test: master-character removal chain
+
+**Why:** painted pass 1 looked wrong. Each piece was painted alone from a crude guide, so nothing shared one design, scale or level of detail. In this test, one complete character is painted first, then items are removed one at a time. Each layer is the difference between two steps, so every layer comes from the same picture.
+
+**Pass condition:** the reassembled layers match the painted master, every combination assembles at zoom 0.75, 1.0 and 1.5, and it doesn't look weird to the director. If it fails, AI is not used for the base body and heads (see the freelancer fallback).
+
+- `t0_master_guide.png`: our own guide. It has compact proportions, a large head, a three-quarter pose and fists on the grip points (128, 152) and (66, 146), on a flat green background, because grey merges with steel.
+- `selftest_check.png`: the pipeline run on a synthetic chain made from guide shapes. It proves the extraction, not the art.
+- Tools: `../../tools/make_master_guide.py`, `../../tools/extract_chain.py`, `../../tools/a0_check.py`.
+
+**CR-ART-02 (draft, for engineering via the director):** move the head-top line from y = 52 to y = 42 and the head centre from (100, 72) to (100, 68), so heads can be large in line with the approved direction. The neck (98, 94), the grips and the pivot don't change. The guide already uses this. Blocking: A0 lock.
+
+## Chain (fal Playground)
+
+Each step uploads the **previous step's result**, not the guide, except T1.
+
+| Step | Upload | Save as |
+|---|---|---|
+| T1 | `t0_master_guide.png` | `t1_master` |
+| T2 | T1 result | `t2_no_kit` |
+| T3 | T2 result | `t3_no_helmet` |
+| T4 | T3 result | `t4_no_armor` |
+| T5 | T4 result | `t5_bald` |
+| T6 (optional) | T5 result | `t6_head_02` |
+
+**Model order:** Nano Banana 3 Edit first, then Krea 3 Edit, then FLUX.3 Klein Image Editing. Keep one model for the whole chain if the free generations allow it.

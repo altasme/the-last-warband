@@ -17,6 +17,10 @@ COMBOS = [
  ("2H arquebus + helmet", ["body_male_01", ARM, "head_01", "beard_full_01", "hair_short_01", HELM, "weapon_arquebus_01"]),
  ("2H, no helmet", ["body_male_01", ARM, "head_02", "hair_short_01", "weapon_arquebus_01"]),
 ]
+if not os.path.exists(f"{L}/head_02.png"):   # only one head painted: reuse it
+    COMBOS = [(l, [("head_01" if n == "head_02" else n) for n in ns]) for l, ns in COMBOS]
+COMBOS = [c for c in COMBOS if all(os.path.exists(f"{L}/{n}.png") for n in c[1])]
+FULL = max(COMBOS, key=lambda c: len(c[1]))[1]
 def stack(names, tint=None):
     flags = {}
     for n in names:
@@ -66,7 +70,7 @@ def fig(c, px, py, s, mirror=False):
 d.text((30, 18), TITLE, font=F(30, True), fill="#ece4cf")
 d.text((30, 58), "Zero-offset stacks on the 192x256 rig. Shadow ellipses are engine stand-ins. Review labels are not game assets.", font=F(18), fill="#a9a191")
 comps = [(lbl, stack(n)) for lbl, n in COMBOS]
-cw = SW // 6
+cw = SW // max(6, len(COMBOS))
 for i, (lbl, c) in enumerate(comps):  # zoom 1.0
     x = cw * i + cw // 2; ground(x, 360, 1.0); fig(c, x, 360, 1.0)
     d.text((x, 410), lbl, font=F(16), fill="#d8cfb8", anchor="mm")
@@ -76,16 +80,20 @@ for i, (lbl, c) in enumerate(comps):  # zoom 0.75, mirrored pairs
     ground(x - 52, 650, 0.75); fig(c, x - 52, 650, 0.75)
     ground(x + 52, 650, 0.75); fig(c, x + 52, 650, 0.75, mirror=True)
 d.text((30, 700), "zoom 0.75 (minimum): facing right and mirrored", font=F(16), fill="#8a8478")
-for j, i in enumerate((0, 3, 4)):  # zoom 1.5
+for j, i in enumerate(range(min(3, len(comps)))):  # zoom 1.5
     x = 190 + j * 330; ground(x, 1080, 1.5); fig(comps[i][1], x, 1080, 1.5)
 d.text((30, 1180), "zoom 1.5 (maximum)", font=F(16), fill="#8a8478")
 # tint demo + height + fx
 x = 1180
 for k, col in enumerate([None, (70, 90, 160), (60, 120, 70)]):
-    c = stack(COMBOS[3][1], tint=col); ground(x + k * 170, 1080, 1.0, height=1 if k == 1 else 0); fig(c, x + k * 170, 1080 - (24 if k == 1 else 0), 1.0)
+    c = stack(FULL, tint=col); ground(x + k * 170, 1080, 1.0, height=1 if k == 1 else 0); fig(c, x + k * 170, 1080 - (24 if k == 1 else 0), 1.0)
 d.text((x - 80, 1140), "tint mask (G = primary cloth): none / blue / green; middle on height 1", font=F(16), fill="#8a8478")
 fx = Image.open(f"{E}/fx_slash_01.png").convert("RGBA").crop((256 * 3, 0, 256 * 4, 256))
 cx, cy = 1180 + 2 * 170, 1080 - 232 + 130
 sheet.alpha_composite(fx, (cx - 128 + 0, cy - 128))
 d.text((cx, 1170), "fx_slash_01 frame 4 at chest anchor", font=F(14), fill="#8a8478", anchor="mm")
+if os.path.exists(f"{L}/_master_reference.png"):   # reassembled layers vs the painted master
+    ref = Image.open(f"{L}/_master_reference.png").convert("RGBA")
+    d.text((1700, 820), "master  |  reassembled", font=F(14), fill="#8a8478", anchor="mm")
+    sheet.alpha_composite(ref, (1600 - 0, 830)); sheet.alpha_composite(stack(FULL), (1600 + 96 - 0, 830))
 sheet.convert("RGB").save(OUT); print(OUT)

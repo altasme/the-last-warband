@@ -10,12 +10,12 @@ worn layer as the design reference, so both show exactly the same item.
 
 ## Playground steps (one edit per item, square 1:1 output)
 
-Upload `refs/ref_<item>.png`, paste the shared text below, then the item's line.
+Upload `refs/ref_<item>.png` (a crop of the original full painting, so the item is whole), paste the shared text below, then the item's line.
 Model: Nano Banana 3 Edit (FLUX.3 Klein Image Editing or Krea 3 Edit if it runs out).
 
 Shared text (paste first):
 ```
-Hand-painted 2D game inventory icon, painterly gouache and oil brushwork, rich material textures, strong light from the upper left with pronounced contrast, muted earthy colours, crisp dark outline. Repaint the exact same item from the input image: same design, shape, colours, materials and details. Show the item alone, centred, large, filling most of the square, slight three-quarter angle. No person, no body, no hands, no head. Plain flat green background. No shadow, no text, no frame.
+Hand-painted 2D game inventory icon, painterly gouache and oil brushwork, rich material textures, strong light from the upper left with pronounced contrast, muted earthy colours, crisp dark outline. The input image shows a man wearing or holding the item; take only the named item and leave the man out. Repaint that exact item: same design, shape, colours, materials and details. Show the item alone, centred, large, filling most of the square, slight three-quarter angle. No person, no body, no hands, no head. Plain flat green background. No shadow, no text, no frame.
 ```
 
 | Item | Ref | Item line (paste after the shared text) |

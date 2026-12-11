@@ -25,5 +25,5 @@ python documentation/art/tools/a0_check.py <layers_dir> documentation/art/a0/env
 ## Result (2026-12-11)
 - `a2_check_arquebusier.png`: the full kit, head 2, and cross-mixes with the A0 Rodelero kit (breastplate + cabasset + arquebus, buff coat + morion + sword + shield) all assemble at zoom 0.75, 1.0 and 1.5, facing right and mirrored. The G tint works on the sleeves.
 - `layers/`: buff coat (+ mask), cabasset (+ `hides_hair`), arquebus. `painted/` holds the 3 sources. `extract_report.txt` has the alignment.
-- **To fix:** the buff coat has boot tops but bare feet. Redo A1 from `painted/a1_buffcoat.png` with "boots that cover his feet completely", then re-extract against t5.
+- **Fixed:** the boots now cover the feet. The coat is re-extracted from `painted/a1b_buffcoat_boots.png`, an edit of A1. The extractor keeps the bare fists at the rig grips out of armor layers, unless the change there is strong (gloves).
 - The arquebus source came back at 2× resolution. A fine-alignment pass and speck removal handle it.

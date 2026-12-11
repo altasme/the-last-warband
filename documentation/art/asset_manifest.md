@@ -13,7 +13,7 @@ Status: `wip` = delivered for testing, may be repainted under the same id; `fina
 | helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair |
 | weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01 |
 | shield_castilian_rodela_01 | shield | shield.rodela | A0/A2 | wip | Centre (146, 125) |
-| armor_body_castilian_buffcoat_01 | armor_body | | A2 | wip | Arquebusier; + _mask (G sleeves). Boots leave bare feet: redo |
+| armor_body_castilian_buffcoat_01 | armor_body | | A2 | wip | Arquebusier; + _mask (G sleeves). Boots fixed (source a1b) |
 | helmet_castilian_cabasset_01 | helmet | | A2 | wip | hides_hair |
 | weapon_arquebus_01 | weapon | weapon (arquebus, DES-1) | A2 | wip | 2H; stock in the main fist, barrel over the off fist; R mask pending |
 | fx_slash_01 | fx | skills with damage_type cut | A0 | wip | Code-built; repaint |

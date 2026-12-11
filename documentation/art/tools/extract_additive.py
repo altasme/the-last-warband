@@ -18,6 +18,7 @@ base = load(base_p)
 fit, info = X.make_fit(base)
 fb = fit(base); geo = X.head_geometry(fb)
 H, W = fb.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]
+FISTS = [(65, 137), (151, 113)]   # rig v1 grips (CR-ART-03)
 for spec in sys.argv[3:]:
     aid, rest = spec.split("=", 1)
     path, kind = (rest.split(":") + ["any"])[:2]
@@ -31,6 +32,10 @@ for spec in sys.argv[3:]:
         if n: m = lab == (1 + int(np.argmax(X.ndi.sum(m, lab, range(1, n + 1)))))
     if kind == "armor":                # close gaps where cloth/leather matches the skin underneath
         m = X.ndi.binary_fill_holes(X.ndi.binary_closing(m, iterations=10)) & (fi[..., 3] > 40)
+        # armor never carries the bare fists: drop the grip areas unless strongly changed (e.g. gloves)
+        fists = np.zeros_like(m)
+        for gx, gy in FISTS: fists |= (xx - gx * X.K) ** 2 + (yy - gy * X.K) ** 2 <= (9 * X.K) ** 2
+        m = X.solid(m & (~fists | X.changed(fi, fb, thr=110)))
     X.save(fi, m, f"{OUT}/{aid}.png")
     if kind == "armor": X.tint_mask(f"{OUT}/{aid}.png", f"{OUT}/{aid}_mask.png")
     ys, xs = np.where(m)

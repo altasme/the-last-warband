@@ -12,6 +12,7 @@ from rembg import remove, new_session
 import extract_chain_lib as X
 
 base_p, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
+X.HIRES_DIR = os.environ.get("HIRES_DIR")   # optional 4x copies
 sess = new_session("isnet-general-use")
 load = lambda p: np.asarray(remove(Image.open(p).convert("RGBA"), session=sess)).astype(np.float32)
 base = load(base_p)

@@ -62,10 +62,14 @@ def changed(a, b, thr=40):
     m = Image.fromarray(((d > thr) * 255).astype(np.uint8))
     m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(5))
     return ndi.binary_fill_holes(np.asarray(m) > 0)
+HIRES_DIR = None   # set to a folder to also write 4x (768x1024) copies, e.g. for icons
 def save(arr, mask, path):
     a = arr.copy(); a[..., 3] = np.where(mask, a[..., 3], 0)
     a[..., 1] = np.minimum(a[..., 1], np.maximum(a[..., 0], a[..., 2]) + 6)   # despill green-screen fringe
     to_img(a).resize((192, 256), Image.LANCZOS).save(path)
+    if HIRES_DIR:
+        import os; os.makedirs(HIRES_DIR, exist_ok=True)
+        to_img(a).save(os.path.join(HIRES_DIR, os.path.basename(path)))
 
 def tint_mask(layer_path, out_path):
     """G = red cloth, B = ochre/yellow trim, from the painted colours (ENG-13)."""

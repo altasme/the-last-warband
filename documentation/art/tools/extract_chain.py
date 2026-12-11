@@ -61,6 +61,8 @@ def save(arr, mask, aid):
     a = arr.copy(); a[..., 3] = np.where(mask, a[..., 3], 0)
     a[..., 1] = np.minimum(a[..., 1], np.maximum(a[..., 0], a[..., 2]) + 6)   # despill green-screen fringe
     to_img(a).resize((192, 256), Image.LANCZOS).save(f"{OUT}/{aid}.png")
+    if os.environ.get("HIRES_DIR"):   # optional 4x copies (icons)
+        os.makedirs(os.environ["HIRES_DIR"], exist_ok=True); to_img(a).save(f"{os.environ['HIRES_DIR']}/{aid}.png")
 
 names = ["t1_master", "t2_no_kit", "t3_no_helmet", "t4_no_armor", "t5_bald", "t6_head_02"]
 raw = {n: load(n) for n in names}

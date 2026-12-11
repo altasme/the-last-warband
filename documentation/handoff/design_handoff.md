@@ -1,6 +1,8 @@
 # HANDOFF → Lead Game Design
 
-**From:** Lead Game Engineer · **Project:** The Last Warband (working title, D-01) · **Handoff v0 · 2026-12-11**
+**From:** Lead Game Engineer · **Project:** The Last Warband (working title, D-01) · **Handoff v1 · 2026-12-11**
+
+> **v1 changes (director decisions, authoritative; spec is now v2.1):** Q-ENG-01 is resolved as company morale only (spec 7.0a, D-08 and D-23). Q-ENG-02 is resolved as a male-only combat roster (D-21). Art filenames carry no version suffix (D-22). These supersede anything in v0.
 **Spec of record:** *THE LAST WAR BAND — Master GDD & Technical Build Spec v2* (repo: `documentation/spec/THE_LAST_WAR_BAND_spec_v2.md`). Section numbers below (§x) refer to it.
 
 > You're in a separate chat and may not see the repo. This document is written to stand alone. Paste it into your chat with the spec.
@@ -11,7 +13,7 @@
 
 1. Engineering starts **Phase 0 (foundation)** and **Phase 0.5 (mechanics research)** now, then **Phase 1 (hex combat prototype)**.
 2. The first thing that blocks engineering on your side is the **Phase 1 Combat Content Pack** (§5, item **DES-1**): 8 weapons with skills, 4 armors, 2 shields, 3 enemy templates, and the status-effect list. Placeholder quality is fine (`PH_` names), but the numbers must be real enough to simulate.
-3. The second is **answers to the open questions in §3**, especially Q-ENG-01 (mood and desertion) and Q-ENG-02 (women in the roster). Art can't lock the body set without Q-ENG-02.
+3. The second is **answers to the remaining open questions in §3**. Q-ENG-01 and Q-ENG-02 are now decided by the director.
 4. Deliver content as **JSON** in the templates in §6 (ENG-01). Engineering converts it to Godot resources. You never touch engine files.
 5. You own **what** exists, what it's called, its numbers and text, and its historical grounding. Engineering owns **how rules work**. Art owns **how it looks**.
 
@@ -61,12 +63,13 @@ The MVP scope is fixed by §25.1: **one island; Castilian Expedition + Tagalog p
 
 Bring your recommendation; the director decides. Each one notes what it blocks.
 
-**Q-ENG-01: Mood vs. desertion vs. ambitions.** *(blocks Phase 3)*
-D-08 defers the mood system, but §6.2 says ambitions give a "company-wide morale boost", and §XI says unpaid or unfed warriors "lose morale, then desert". In BB both run through mood. Without mood, there's no out-of-combat morale to lose.
-*Engineering proposal (no new system):* (a) the company tracks consecutive **unpaid days** and **unfed days**; after a design-set threshold, each warrior rolls desertion daily, weighted by traits and background; (b) completing an ambition grants renown plus a timed company status "Inspired" (+X Resolve in the next N battles), built as an ordinary status effect. Design picks the thresholds and values, or recommends un-deferring D-08.
+**Q-ENG-01: Mood vs. desertion. ✅ DECIDED by the director (spec 7.0a, D-08).**
+Individual mood stays deferred. There is **one company morale value**: unpaid wages and empty provisions lower it, prolonged hardship raises desertion risk, restored pay and food let it recover, and ambitions boost it. Desertion removes the warrior from the roster. **Don't design** per-warrior moods, daily mood events or happiness calculations.
+*What design still owes (DES-3):* company morale tier names and cut-offs, the starting value, daily fall and recovery rates, the ambition boost size, the hardship threshold (days), desertion chance by tier and duration, and optional trait or background weights for who deserts.
+*Still open (D-23, director):* what company morale does in combat. Engineering recommends that the tier sets warriors' starting combat morale state. Give a recommendation.
 
-**Q-ENG-02: Can warriors be women?** *(blocks Art milestone A1, the body set)*
-The spec is silent. BB's roster is all-male, but the babaylan background (§7.3) was historically often women. Engineering can support either way at no cost. **Art cost:** if male and female bodies share the same silhouette envelope (the shoulder, waist and neck points in the art contract), every armor and helmet layer is shared and the extra cost is limited to bodies and heads. Please decide before art paints bodies.
+**Q-ENG-02: Combat roster sex. ✅ DECIDED by the director (D-21): male warriors only.**
+All recruitable backgrounds, *babaylan* included, produce male warriors. Write background text and sources to fit. There are no gender-based stat modifiers. Female characters may appear in **non-combat** roles (events, settlement characters, contract givers) where the setting supports it. Name lists (Q-ENG-06) for recruits are male names. Female names are needed only for event and non-combat characters.
 
 **Q-ENG-03: Arquebus reload model.** *(blocks DES-1)* §4.4 allows "multi-turn or high AP". Engineering recommends the BB approach: `shoot` empties the weapon, and a separate `reload` skill (AP cost set by you) reloads it. The loaded state is saved on the item instance. Confirm, or choose otherwise.
 
@@ -88,11 +91,11 @@ The spec is silent. BB's roster is all-male, but the babaylan background (§7.3)
 
 | # | Issue | Engineering default |
 |---|---|---|
-| 1 | §20.3 naming says `_vNN`, but its own example has none | Filename = art id, no version suffix (ENG-09) |
+| 1 | §20.3 naming said `_vNN`, but its own example had none | **Resolved:** no version suffix (D-22, spec v2.1) |
 | 2 | D-15 covers two unrelated topics (device floor and food types) | Treat as D-15a (device) and D-15b (food) |
 | 3 | §25.1 asks for ~25 items, while Phase 1 has 8 weapons, 4 armors and 2 shields | Phase 1 is a subset of the MVP 25 |
 | 4 | §4.2 "Archer [VERIFY]" (Tagalog) and §5.1 bandit "Archer/Slinger [VERIFY]" | Use `PH_` until research confirms; thrown spears are the safe default ranged option |
-| 5 | Ambition "morale boost" needs a system that D-08 defers | See Q-ENG-01 |
+| 5 | Ambition "morale boost" needed a system that D-08 defers | **Resolved:** company morale (spec 7.0a). Combat effect still open (D-23) |
 
 ---
 
@@ -100,11 +103,11 @@ The spec is silent. BB's roster is all-male, but the babaylan background (§7.3)
 
 | ID | Deliverable | Due (engineering phase start) | Notes |
 |---|---|---|---|
-| **DES-0** | Answers to Q-ENG-01…09 (recommendations) | **ASAP** | Q-ENG-02 also unblocks art |
+| **DES-0** | Answers to Q-ENG-03…09 (recommendations) and a recommendation on D-23 | **ASAP** | Q-ENG-01 and Q-ENG-02 are decided |
 | **DES-1** | **Phase 1 Combat Content Pack** | **Phase 1** | See 5.1. `PH_` names are OK |
 | DES-1b | Visual briefs for art: Castilian Expedition, Tagalog polity, Bandits, Sigbin (1 page each) | Phase 1 (art pipeline runs in parallel) | What it is, rank cues, what's distinctive, sources, and what to avoid |
 | DES-2 | 10 backgrounds, ~20 traits, ~20 perks (tree with tiers), temporary-injury table by damage type, permanent injuries, ~5 named-item templates, name lists | Phase 2 | Perks must use the vocabulary in §7 |
-| DES-3 | Origin "Remnants" (D-07), ~12 ambitions, wages and provisions tuning, desertion thresholds (Q-ENG-01) | Phase 3 | |
+| DES-3 | Origin "Remnants" (D-07), ~12 ambitions, wages and provisions tuning, **company morale and desertion data** (spec 7.0a) | Phase 3 | Company-level only; no per-warrior mood |
 | DES-4 | MVP island design brief: biomes present, settlement count/types/sizes, faction split, trade goods, Sigbin and bandit spawn rules, sea-event pool (D-20) | Phase 4 | Worldgen is procedural; you give rules and weights, not a hand map |
 | DES-5 | 6 contract types as state machines; market weights; settlement conditions; renown tiers; negotiation rules | Phase 5 | |
 | DES-6 | **Balance targets** for the simulator | Phase 1 (combat) → Phase 3 (economy) | See 5.2 |
@@ -265,7 +268,7 @@ If your chat can't write files, put each file in a fenced block headed with its 
                    "head": ["none:80", "armor.headwrap:20"] },
     "perks": [], "traits": [], "ai_profile": "ai.opportunist",
     "xp_value": 100, "loot_table": "loot.bandit_common",
-    "art": { "body": "body_human_01", "head_pool": "heads_mixed", "tint": "bandits" } }
+    "art": { "body": "body_male_01", "head_pool": "heads_mixed", "tint": "bandits" } }
 ]
 ```
 Equipment entries are `"<id>:<weight>"`, rolled per slot through the `loot` RNG stream.
@@ -379,7 +382,8 @@ Text placeholders: `{role.name}`, `{company.name}`, `{settlement.name}`, `{facti
     "desc": "Have 12 warriors in the company.",
     "available_if": [ { "type": "roster_size_lt", "value": 12 } ],
     "complete_if": [ { "type": "roster_size_gte", "value": 12 } ],
-    "rewards": [ { "type": "renown_add", "value": 50 } ] } ]
+    "rewards": [ { "type": "renown_add", "value": 50 },
+                 { "type": "company_morale_add", "value": 15 } ] } ]
 ```
 
 ```json
@@ -432,10 +436,10 @@ These are the building blocks your content may use. **Anything else needs a CR.*
 
 **Combat:** `target_adjacent_allies_gte`, `self_adjacent_enemies_gte`, `self_hp_pct_lte`, `target_hp_pct_lte`, `weapon_family`, `skill_tag`, `is_night`, `height_advantage`, `target_type` (`human`, `beast`, `armored`), `first_attack_this_turn`.
 
-**Campaign:** `has_background`, `has_trait`, `any_warrior_injured`, `roster_size_gte` / `roster_size_lt`, `gold_gte` / `gold_lt`, `day_gte`, `in_biome`, `in_settlement_type`, `faction_relation_gte` / `faction_relation_lt`, `renown_gte`, `flag_set` / `flag_unset`, `hostile_party_near`.
+**Campaign:** `has_background`, `has_trait`, `any_warrior_injured`, `roster_size_gte` / `roster_size_lt`, `gold_gte` / `gold_lt`, `day_gte`, `in_biome`, `in_settlement_type`, `faction_relation_gte` / `faction_relation_lt`, `renown_gte`, `flag_set` / `flag_unset`, `hostile_party_near`, `company_morale_gte` / `company_morale_lt`.
 
 ### 7.5 Campaign effect types (events, contracts, ambitions)
-`gold_add`, `provisions_add`, `item_give`, `item_take`, `warrior_add` (background, level), `warrior_remove` (`desert` / `die` / `leave`), `warrior_trait_add` / `warrior_trait_remove`, `warrior_injury_add`, `warrior_heal_injury`, `warrior_xp_add`, `warrior_hp_add`, `relation_add`, `renown_add`, `flag_set`, `start_combat` (party), `chain_event`, `offer_contract`, `status_company_add` (pending Q-ENG-01).
+`gold_add`, `provisions_add`, `item_give`, `item_take`, `warrior_add` (background, level), `warrior_remove` (`desert` / `die` / `leave`), `warrior_trait_add` / `warrior_trait_remove`, `warrior_injury_add`, `warrior_heal_injury`, `warrior_xp_add`, `warrior_hp_add`, `relation_add`, `renown_add`, `flag_set`, `start_combat` (party), `chain_event`, `offer_contract`, `company_morale_add` (company-wide only; spec 7.0a).
 
 ---
 

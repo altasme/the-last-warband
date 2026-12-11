@@ -4,7 +4,7 @@
 | Field | Value |
 |---|---|
 | Document type | Master game design + technical build specification |
-| Version | 2.0 (revision of v1) |
+| Version | 2.1 (director decisions applied to v2, 2026-12-11) |
 | Engine / language | Godot 4.x (stable) / GDScript |
 | Platforms | Android (primary, landscape); Windows PC (secondary, kept portable) |
 | Genre | Turn-based tactical mercenary-company sandbox RPG |
@@ -14,6 +14,14 @@
 | Business model | Premium, single-player, fully offline |
 
 ---
+
+## REVISION NOTES (v2 → v2.1)
+
+These are director decisions. They are authoritative and supersede any conflicting earlier note, open question or approval.
+
+- **R-1. Male combat roster (D-21).** Recruitable combat warriors are male. Art produces male body sets only for the combat roster. The shared body outline, rig dimensions, attachment points and equipment compatibility rules are unchanged. There are no gender-based stat modifiers, and slots, combat rules and attribute progression are identical for every warrior. Female characters MAY appear in non-combat roles, events and settlement characters where the setting supports it. The babaylan background stays a recruitable background under this rule. *Changed:* 7.0, 7.3, 20.1, Appendix A.
+- **R-2. Individual mood stays deferred; company morale only (D-08, D-23).** There is no per-warrior mood or happiness simulation. A single **company morale** value (new 7.0a) carries the economic consequences: unpaid wages and empty provisions lower it, prolonged hardship raises desertion risk, restored pay and food let it recover, and ambitions raise it. Desertion removes the warrior from the roster. This uses only existing combat-morale states and doesn't add a new RPG system. *Changed:* Part II table, 6.2, 7.0, 7.0a (new), 7.1, 7.8, XI, 25.2, XXVI, Appendices A and B.
+- **R-3. Stable art filenames (D-22).** Asset filenames are lowercase snake_case with **no `_vNN` suffix**, and game data references them by that stable name. Git holds revision history. *Changed:* 20.3, Appendix A.
 
 ## REVISION NOTES (v1 → v2)
 
@@ -106,7 +114,7 @@ The mechanical baseline is **Battle Brothers base game plus the systems listed a
 | Backgrounds, traits | Base | **IN** | |
 | Injuries (temporary + permanent) | Base | **IN** | |
 | Contracts, renown, faction relations | Base | **IN** | |
-| Ambitions | Base | **IN** | Company goals → renown + morale |
+| Ambitions | Base | **IN** | Company goals → renown + company morale (7.0a) |
 | Late-game crises | Base | **IN** | Setting-specific crises, see 6.3 |
 | Named/legendary items | Base | **IN** | Small pool at 1.0 |
 | Day/night vision in combat | Base | **IN** | |
@@ -117,7 +125,7 @@ The mechanical baseline is **Battle Brothers base game plus the systems listed a
 | Origins / scenarios | *Warriors of the North* | **IN (1 origin)** | System supports more |
 | Firearms | *Blazing Deserts* | **IN** | Arquebus, lantaka |
 | Retinue / followers | *Blazing Deserts* | OUT (post-1.0) | [D-09] |
-| Mood system | Later update | **[D-08]** | Default: defer |
+| Individual mood system | Later update | **OUT (deferred) [D-08]** | Replaced for 1.0 by a single company morale value (7.0a) |
 | Paid sea passage between ports | — | **IN** | Archipelago requirement; see 3.5 |
 
 [VERIFY] Confirm the DLC attribution above during the mechanics research task (Part XXIX-B).
@@ -335,7 +343,7 @@ Contracts are optional. There is no linear story.
 ## 6.2 Ambitions (NEW, BB base system)
 
 - The player picks one company goal at a time from an offered set (e.g. "Have 12 warriors", "Earn 5,000 gold", "Defeat a Kapre", "Gain Friendly relations with any faction").
-- Completing an ambition grants renown and a company-wide morale boost. Ambitions are data-driven.
+- Completing an ambition grants renown and a company morale boost (7.0a). Ambitions are data-driven.
 
 ## 6.3 Late-Game Crises (NEW, BB base system)
 
@@ -362,10 +370,24 @@ Difficulty rises with campaign day and company strength (BB-style). The scaling 
 
 ## 7.0 Company
 
-The company holds funds, inventory, provisions, tools, medicine, ammunition, roster, formation, renown, faction relations, ambitions and history.
+The company holds funds, inventory, provisions, tools, medicine, ammunition, roster, formation, renown, **company morale (7.0a)**, faction relations, ambitions and history.
+
+- **Recruitable combat warriors are male (D-21).** Every warrior uses the same equipment slots, combat rules and attribute progression. There MUST NOT be gender-based stat modifiers. Female characters MAY appear in non-combat roles (events, settlement characters, contract givers) where the setting supports it.
 
 - **Roster cap:** 20. **Deployed in battle:** up to 12 [D-05]. The rest are in reserve and don't fight.
 - **Formation screen:** a BB-style grid for front line, back line and reserve. Deployment uses the formation.
+
+## 7.0a Company Morale (D-08, D-23)
+
+There is **one** company-wide morale value. It is not per warrior and has no personality component. It exists only to carry economic consequences and ambition rewards.
+
+- **Value:** integer 0–100, bucketed into tiers (names, cut-offs and starting value are design-tuned data).
+- **Falls:** on each day wages go unpaid (full or partial), and on each day provisions run out.
+- **Rises:** recovers daily toward its baseline while wages are paid and provisions are available. Completing an ambition grants a one-time boost.
+- **Desertion:** while the company is in **prolonged hardship** (consecutive days unpaid or unfed above a data-defined threshold) and company morale is in a low tier, a daily desertion roll (`campaign` RNG stream) MAY remove warriors. A deserter is removed from the roster with status `dismissed` (cause: desertion), and what happens to their equipped items follows BB's rule [VERIFY; until verified, equipped items leave with the deserter]. Desertion risk rises with hardship duration. Selection weights MAY use existing traits and backgrounds.
+- **Effect in combat [D-23]:** see Appendix A.
+- **MUST NOT:** per-warrior mood, daily mood events, or individual happiness calculations.
+- All thresholds, rates and boosts are data (`data/company/morale.tres`), not code constants.
 
 ## 7.1 Warrior Record (MUST)
 
@@ -382,7 +404,6 @@ The company holds funds, inventory, provisions, tools, medicine, ammunition, ros
 - injuries (temporary + permanent)
 - hp
 - fatigue state
-- mood [D-08]
 - equipment slots
 - bag slots
 - daily wage
@@ -420,6 +441,8 @@ Proposed seeds:
 - Chinese merchant's guard
 - exile
 
+All recruitable backgrounds produce male warriors (D-21). This includes *babaylan*: its description and sources MUST be written to fit that rule, and female babaylan MAY appear as event and non-combat characters.
+
 ## 7.4 Traits, 7.5 Perks
 
 - Traits: positive, negative and neutral; data-driven.
@@ -433,7 +456,7 @@ Proposed seeds:
 ## 7.7 Recruitment / 7.8 Dismissal
 
 - **Recruitment** depends on settlement type, faction, region, conditions and events. Before hiring, the player can see the background, visible traits, cost, wage and partial attribute info. BB-style hidden information is allowed; a "try-out" fee reveals more.
-- **Dismissal** removes the warrior, returns their equipment to stash, and MAY apply BB-style compensation or a morale effect on the rest of the company.
+- **Dismissal** removes the warrior, returns their equipment to stash, and MAY apply BB-style compensation or a company morale change (7.0a).
 
 ---
 
@@ -652,8 +675,8 @@ Behavior profiles are **data** (weight sets): opportunist (bandits), berserker (
 # PART XI — ECONOMY
 
 - **Ledger:** every gold change is recorded with day, category and amount. The UI shows daily upkeep and income for the last 7 and 30 days.
-- **Wages:** paid daily. If funds are short, unpaid warriors lose morale, then desert (BB) [VERIFY thresholds].
-- **Provisions:** eaten daily by headcount. Food types MAY have different shelf lives and morale effects (BB) [D-15]. Running out means morale loss, then desertion.
+- **Wages:** paid daily. If funds are short, company morale falls (7.0a). Prolonged non-payment raises desertion risk. Thresholds are design-tuned data.
+- **Provisions:** eaten daily by headcount. Food types MAY have different shelf lives (BB) [D-15]. Running out lowers company morale (7.0a), and prolonged shortage raises desertion risk. Food types MUST NOT add per-warrior mood effects.
 - **Trade:** prices depend on settlement type, faction relation, conditions, supply and demand, and how much the player has recently bought or sold there. Trade goods are bought cheap where produced and sold where scarce (e.g. salt, cloth, porcelain, spices, gold, beeswax, abaca [VERIFY]).
 - **Repair:** tools are consumed to repair over days while camping or travelling. Settlements offer paid instant repair.
 - **Medicine:** speeds injury healing (BB). Temple or healer services sell treatment.
@@ -772,6 +795,8 @@ Dark fantasy, hand-painted, isometric-inspired, historically grounded, readable 
 
 Characters are composed at runtime from layers: body, head, hair and beard, tattoos, body armor, helmet, main-hand weapon, off-hand/shield.
 
+Combat-roster body sets are **male only** (D-21). Every body MUST share the same outline, rig dimensions and attachment points, so every armor, helmet, weapon and shield layer fits every body. Female figures are only needed for non-combat art (events, settlements), if and when those are scoped.
+
 Motion is **tweened**: bob or step on move, a lunge on attack, a shake and flash on hit, and a topple plus corpse sprite on death. There's a small set of shared effects (slash, pierce, blunt, shot, blood, spark).
 
 This matches BB's approach and avoids per-weapon frame animation. Creatures get bespoke layered rigs.
@@ -779,7 +804,7 @@ This matches BB's approach and avoids per-weapon frame animation. Creatures get 
 ## 20.2–20.3 Assets
 
 - Required environment sets: coast, grassland, forest, highland, marsh and mangrove, rice terrace, settlement, ruins, roads, rivers, battle obstacles, plus special locations.
-- Naming convention: `category_subject_variant_vNN.png` (e.g. `armor_castilian_morion_01.png`). Organized by faction, unit, enemy, creature, weapon, armor, environment, UI, effects.
+- Naming convention (D-22): stable lowercase snake_case `category_subject_variant_NN.png` with **no `_vNN` version suffix** (e.g. `armor_castilian_morion_01.png`, `body_male_01.png`, `weapon_kampilan_01.png`). The filename (without extension) is the art id that game data references. Repainting an asset keeps its filename, and git holds revision history. Organized by faction, unit, enemy, creature, weapon, armor, environment, UI, effects.
 - No visual assets are embedded in code. All art references come from data IDs.
 
 ## 20.4 Audio
@@ -809,7 +834,7 @@ res://
 ├── data/              # static definitions (.tres) — Part XXII
 │   ├── factions/ units/ enemies/ creatures/ weapons/ armor/ shields/ items/
 │   ├── backgrounds/ traits/ perks/ injuries/ status_effects/
-│   ├── contracts/ events/ ambitions/ crises/ origins/
+│   ├── contracts/ events/ ambitions/ crises/ origins/ company/
 │   ├── settlements/ biomes/ terrain/ ai_profiles/ loot_tables/
 │   └── _sources.md    # research citations (3.1)
 ├── scenes/            # presentation only
@@ -950,7 +975,7 @@ Each phase MUST end with passing tests, an updated `implementation_status.md`, a
 | **0.5 — Mechanics research** | Evidence | `mechanics_reference.md` with every rule tagged VERIFIED (source) or PROPOSED | Every formula used in Phase 1 has a tag |
 | **1 — Hex combat prototype** | Core fight | Hex lib, pathfinding, LOS, ZoC, surround, initiative, AP, fatigue, morale, head/body, armor, injuries (temporary), status effects, AttackResolver, utility AI, retreat, combat suspend, **minimal item defs (8 weapons, 4 armors, 2 shields)**, placeholder paper-doll | Two teams of 6–12 fight to resolution; all rules covered by unit tests; same seed gives identical replay; 1,000 headless sims with no deadlock |
 | **2 — Characters & equipment** | Persistence | Warrior records, generator, backgrounds, traits, XP and levels, perks, permanent injuries, death and Fallen ledger, full inventory, bag slots, named items, writeback | Gear changes outcomes measurably in sims; injuries persist; the dead never return |
-| **3 — Company** | Management | Roster, formation, recruit, dismiss, stash, ledger, wages, provisions, repair, medicine, ambitions | 60-day headless economy sim runs; desertion triggers correctly |
+| **3 — Company** | Management | Roster, formation, recruit, dismiss, stash, ledger, wages, provisions, repair, medicine, ambitions, company morale (7.0a) | 60-day headless economy sim runs; company morale falls and recovers with pay and food; desertion triggers only under prolonged hardship |
 | **4 — Overworld** | World | Island generation + validation, roads, ports and sea passage, travel, day/night, roaming parties with LOD, encounters | 500 seeds generate valid worlds; travel state survives save/load |
 | **5 — Settlements & contracts** | Activity | Services, markets, conditions, contract state machines, negotiation, renown | Accept → complete → paid, end to end; failures cost relations |
 | **— MVP exit test (25.1) —** | | | **Go / no-go gate** |
@@ -974,7 +999,7 @@ Art pipeline proof (paper-doll rig + 5 units) runs in parallel from Phase 1.
 # PART XXVI — TESTING
 
 - **Framework:** GdUnit4, run headless (`godot --headless`) in CI on every push.
-- **Unit tests:** hex math, pathfinding, LOS, ZoC, AP, fatigue, hit chance (including clamps and each modifier), damage and armor, morale transitions, XP and leveling, inventory operations, economy, contract rewards, RNG stream isolation.
+- **Unit tests:** hex math, pathfinding, LOS, ZoC, AP, fatigue, hit chance (including clamps and each modifier), damage and armor, morale transitions, company morale and desertion (7.0a), XP and leveling, inventory operations, economy, contract rewards, RNG stream isolation.
 - **Integration tests:** battle build → resolve → writeback; recruit, dismiss and trade; contract complete and fail; worldgen validation; save/load round-trip of a full campaign (deep-equal check).
 - **Simulation tests:** a headless battle harness that runs N battles per matchup and reports win rate, average turns, deadlocks, per-weapon damage share and AI stalls. Imbalance thresholds are logged to `known_issues.md`.
 - **Save integrity tests:** mid-campaign, post-battle, after death, inventory, parties, contracts, version migration, corrupt-file recovery, suspend and resume.
@@ -1059,7 +1084,7 @@ Use the recommended default until the director overrides it. Record overrides in
 | D-05 | Roster / deployed cap | 20 / 12 | Matches the BB base game [VERIFY] and keeps phone battles readable. |
 | D-06 | Crisis start day | ~day 120 (data-tunable) | Gives an early and mid game first. |
 | D-07 | Launch origin | "Remnants": 4 veterans, low gold, a small debt | Teaches the loop with stakes. |
-| D-08 | Mood system | Defer to post-MVP | Adds complexity; not essential to the core loop. |
+| D-08 | Mood system | **DECIDED (director, v2.1): individual mood deferred.** Use company morale only (7.0a). No per-warrior mood, daily mood events or happiness calculations. | Keeps the economic consequences without expanding the morale system. |
 | D-09 | Crafting, retinue | Post-1.0 | DLC-era systems; scope control. |
 | D-10 | Accessory slot | Include (amulets, charms, *anting-anting*) | Fits the setting well; cheap to add. |
 | D-11 | Faction self-names | Commission research and pick in-world endonyms; keep exonyms as Castilian dialogue only | Avoids colonial labels as primary identity. |
@@ -1072,6 +1097,9 @@ Use the recommended default until the director overrides it. Record overrides in
 | D-18 | Localization | English at 1.0, with string tables from day one; Filipino as the first additional language | Cheap if planned early. |
 | D-19 | Store positioning | Never reference BB by name | Trademark/IP caution. |
 | D-20 | Sea events | 1 roll per voyage, from a small event pool | Makes sea travel matter without a naval system. |
+| D-21 | Combat roster sex | **DECIDED (director, v2.1): male warriors only.** Male body sets only for the combat roster; the shared rig and equipment compatibility are kept; no gender-based stat modifiers. Female characters MAY appear in non-combat roles. | Director decision; supersedes any earlier note or approval. |
+| D-22 | Art filenames | **DECIDED (director, v2.1): no version suffix.** Stable lowercase snake_case filenames referenced by data; git holds history. | A repaint must not require a data change. |
+| D-23 | Company morale effect in combat | **OPEN.** Recommended default: the company morale tier sets each deployed warrior's *starting* combat morale state (9.14), e.g. high → Confident, normal → Steady, low → Wavering. No other combat effect. | Without some effect, the ambition morale boost has no gameplay value beyond buffering desertion. Uses only existing morale states. |
 
 ---
 
@@ -1089,7 +1117,7 @@ Use the recommended default until the director overrides it. Record overrides in
 - loot drop rule
 - stash size
 - deployment cap
-- wage and food desertion thresholds
+- company morale fall and recovery rates, and desertion thresholds (7.0a; design-tuned, BB values for reference only)
 - contract negotiation
 - XP split
 - renown tiers

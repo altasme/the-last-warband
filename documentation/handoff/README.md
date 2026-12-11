@@ -3,7 +3,7 @@
 **From:** Lead Game Engineer / Programmer (Claude Code session, this repo)
 **To:** Lead Game Design (separate chat) · Lead 2D Art & Animation (separate session)
 **Spec of record:** `documentation/spec/THE_LAST_WAR_BAND_spec_v2.md` (cited below as "spec §x")
-**Date:** 2026-12-11 · **Handoff version:** v0
+**Date:** 2026-12-11 · **Handoff version:** v1 (spec v2.1: director decisions D-08, D-21, D-22 applied)
 
 | File | For | Purpose |
 |---|---|---|

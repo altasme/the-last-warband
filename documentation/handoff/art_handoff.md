@@ -1,6 +1,8 @@
 # HANDOFF → Lead 2D Art & Animation
 
-**From:** Lead Game Engineer · **Project:** The Last Warband (working title, D-01) · **Handoff v0 · 2026-12-11**
+**From:** Lead Game Engineer · **Project:** The Last Warband (working title, D-01) · **Handoff v1 · 2026-12-11**
+
+> **v1 changes (director decisions, authoritative):** the combat roster is **male only** (D-21): §3.4, §11 A1 and §12. Filenames carry **no version suffix** (D-22, now approved): §9. These supersede anything in v0.
 **Spec of record:** `documentation/spec/THE_LAST_WAR_BAND_spec_v2.md` (§x below). Read **§XX Art and Audio**, **§3.1 Cultural Integrity**, **§19 UI**, **§24 Android** and **§25.1 MVP**.
 **Templates:** `documentation/handoff/art_templates/` (exact-size PNGs; the numbers are also given below in case you can't open them).
 
@@ -80,7 +82,7 @@ Figure height is about 180 px, head to feet. Characters overlap the hex behind t
 | # | Layer | Art id prefix | Notes |
 |---|---|---|---|
 | — | shadow and team ring | *(engine)* | Don't paint |
-| 1 | body | `body_` | Skin, legs, arms and base clothing (loincloth, trousers). Hands at the grip points |
+| 1 | body | `body_male_` | Male only (D-21). Skin, legs, arms and base clothing (loincloth, trousers). Hands at the grip points |
 | 2 | body tattoo | `tattoo_body_` | Over the skin, under armor. Painted only on skin areas |
 | 3 | body armor | `armor_body_` | Must fit the body envelope (3.4) |
 | 4 | head | `head_` | Face and ears, centred on the head centre |
@@ -105,8 +107,12 @@ Figure height is about 180 px, head to feet. Characters overlap the hex behind t
 - Skin tone: either **paint 3 tone variants** of each body and head, **or** paint neutral and provide R-masks. Tell engineering which in A0; it's your choice.
 - **Damaged armor** variants (`<id>_damaged.png`, shown below 50% durability) are a **post-MVP nice-to-have**. Don't spend MVP time on them.
 
-### 3.4 Body envelope (for Q-ENG-02, pending the director)
-Design and the director are deciding whether women can be warriors. To keep armor shareable either way, **every body (whatever its build or sex) must keep the same neck point, shoulder line (y ≈ 100–104), waist (y ≈ 160) and grip points**. Then all armor and helmets fit all bodies. Paint the A0 body to this envelope.
+### 3.4 Combat body sets: male only (D-21, director decision)
+- **Make male body sets only** for the combat roster (`body_male_NN`). **Don't make female combat-warrior body sets.**
+- **The shared body envelope still applies.** Every male body (any build or skin tone) keeps the same neck point (98, 94), shoulder line (y ≈ 100–104), waist (y ≈ 160) and grip points, so every armor, helmet, weapon and shield layer fits every body.
+- Body builds are **visual variety only**. The game has no build- or gender-based stat modifiers, and every warrior uses the same slots and rules.
+- Female figures may appear later in **non-combat** art (event illustrations, settlement characters). That's not scoped yet, so don't produce any until it's requested.
+- Heads, hair and beards for the combat roster are male. Beards are expected to be common.
 
 ### 3.5 No portraits
 The UI uses the composited paper-doll as the portrait (character sheet, turn bar, roster), as in BB. Don't paint separate portraits.
@@ -199,15 +205,17 @@ Design your silhouettes so they read during these motions.
 
 ---
 
-## 9. Naming and folders (ENG-09)
+## 9. Naming and folders (ENG-09 / D-22, approved)
 
 **The filename is the art id** (lowercase snake_case, no spaces, no version suffix). Revisions overwrite the same filename, and git keeps the history. **Never rename a delivered id.** If you need to retire one, tell engineering.
 
-Pattern: `<category>_<subject>[_<faction-or-set>]_<NN>.png`. Examples: `helmet_castilian_morion_01.png`, `weapon_kampilan_01.png`, `body_human_02.png`, `tile_lowland_forest_03.png`.
+Pattern: `<category>_<subject>[_<faction-or-set>]_<NN>.png`. Examples: `armor_castilian_morion_01.png`, `body_male_01.png`, `weapon_kampilan_01.png`, `tile_lowland_forest_03.png`.
+
+**Approved by the director (D-22):** stable lowercase snake_case filenames with no `_vNN` suffix. Game data references these names. A repaint or revision keeps the same filename and needs no data change; git keeps the history.
 
 ```
 assets/
-├── characters/  bodies/ heads/ hair/ beards/ tattoos/ armor_body/ helmets/ weapons/ shields/
+├── characters/  bodies/ (male only) heads/ hair/ beards/ tattoos/ armor_body/ helmets/ weapons/ shields/
 ├── creatures/   sigbin/ …
 ├── effects/     fx/ projectiles/ decals/
 ├── combat_env/  tiles/ skirts/ obstacles/
@@ -254,8 +262,8 @@ Spec §25.3: the art pipeline proof runs **in parallel from Phase 1**.
 
 | ID | Deliverable | Acceptance |
 |---|---|---|
-| **A0 Rig Test** | 1 body, 2 heads, 1 hair, 1 beard, 1 body armor, 1 helmet (with `hides_hair`), one 1H weapon, one 2H weapon, 1 shield, 1 tint mask, 1 effect strip, 1 hex tile + skirt | Engineering composites every combination at zoom 0.75/1.0/1.5, mirrored and unmirrored, on the phone scale frame, and sends you screenshots. If anchors need to move, **this is the only time they can**. Then rig v1 is **LOCKED**. |
-| A1 Base human set | Bodies (3 tones, or 1 + R-masks), ~8 heads, ~8 hair, ~6 beards, ~2 tattoos | Any combination composites without gaps or misalignment. Depends on Q-ENG-02 |
+| **A0 Rig Test** | 1 male body, 2 heads, 1 hair, 1 beard, 1 body armor, 1 helmet (with `hides_hair`), one 1H weapon, one 2H weapon, 1 shield, 1 tint mask, 1 effect strip, 1 hex tile + skirt | Engineering composites every combination at zoom 0.75/1.0/1.5, mirrored and unmirrored, on the phone scale frame, and sends you screenshots. If anchors need to move, **this is the only time they can**. Then rig v1 is **LOCKED**. |
+| A1 Base male set | Male bodies (3 tones, or 1 + R-masks), ~8 male heads, ~8 hair, ~6 beards, ~2 tattoos | Any combination composites without gaps or misalignment. No female combat bodies (D-21) |
 | **A2 MVP units (×5)** | Castilian Rodelero, Castilian Arquebusier, Tagalog Spearman (with shield), Bandit Thug, **Sigbin** (creature rig): all layers plus item icons for their gear | Passes the §2.4 readability test. The three factions are told apart in a 5-second glance test with someone who hasn't seen the art before |
 | A3 Combat biome kit | Grassland/cogon + lowland forest: tiles, skirts, ~8 obstacles; decals; full MVP effect set | A 32 × 32 battle map with no visible seams or obvious repetition at zoom 0.75 |
 | A4 Overworld MVP kit | Ground textures for MVP biomes, water and coast, roads, river, ~10 props, settlements (Tagalog village/town/capital, Castilian outpost), bandit camp, 6 party tokens, banners for 2 factions + bandits | Readable at the default overworld zoom on the phone |
@@ -271,7 +279,7 @@ Order: **A0 → A2 → A1 → A3 → A5 → A4.** A2 comes before A1 because the
 |---|---|---|
 | Visual briefs: Castilian Expedition, Tagalog polity, Bandits, Sigbin (DES-1b) | Design | Requested |
 | Phase 1 item list with ids (DES-1). Art ids go into design's data | Design | Requested |
-| Women in the roster? (Q-ENG-02) | Director / design | **Open: blocks A1 bodies only.** A0 can go ahead with the shared envelope (§3.4) |
+| Combat roster sex (D-21) | Director | **Decided: male only.** A1 is unblocked |
 | Engineering composite screenshots for A0 | Engineering | Sent when A0 arrives |
 
 ---
@@ -288,6 +296,7 @@ Per milestone, send (or commit on your branch):
 
 **Checklist**
 - [ ] Every character layer is exactly 192 × 256, facing right, anchored to the template points
+- [ ] Combat bodies are male only and match the shared envelope (§3.4)
 - [ ] No ground shadows, team colours or glow painted in; light from the upper left
 - [ ] Filenames are lowercase art ids with no version suffix; masks and sidecars are named to match
 - [ ] Checked at zoom 0.75 on the phone-scale frame

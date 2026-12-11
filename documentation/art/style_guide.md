@@ -43,6 +43,12 @@ All artwork is original (spec §1.3).
 
 Img2img is used **only on our own guides**.
 
+### Equippable items: two assets each (director, 2026-12-11)
+Every equippable item gets **two separately generated assets**: the **worn layer** on the
+paper-doll rig, and the **item icon** (`icon_item_<item>`, 128 × 128) for inventory, shop,
+loot, tooltips and equipment slots. The icon is its own painting of the item alone, made
+with the worn layer as the design reference; it is never cut out of the worn layer.
+
 ## Shared prompt text
 
 Every generation uses the same style text and lock text, so all pieces look like the same game.

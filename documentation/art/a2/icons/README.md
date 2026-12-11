@@ -1,0 +1,35 @@
+# Castilian kit: item icons (`icon_item_*`, 128 × 128)
+
+Rule (director, 2026-12-11): **every equippable item has two separate assets.**
+1. **Worn layer:** the paper-doll layer on the 192 × 256 rig (e.g. `weapon_espada_01`).
+2. **Item icon:** its own painting of the item alone, for inventory, stash, shop, loot,
+   tooltips and equipment slots (`icon_item_<item>`, handoff §8).
+
+The icon is never cropped out of the worn layer. It is generated separately, using the
+worn layer as the design reference, so both show exactly the same item.
+
+## Playground steps (one edit per item, square 1:1 output)
+
+Upload `refs/ref_<item>.png`, paste the shared text below, then the item's line.
+Model: Nano Banana 3 Edit (FLUX.3 Klein Image Editing or Krea 3 Edit if it runs out).
+
+Shared text (paste first):
+```
+Hand-painted 2D game inventory icon, painterly gouache and oil brushwork, rich material textures, strong light from the upper left with pronounced contrast, muted earthy colours, crisp dark outline. Repaint the exact same item from the input image: same design, shape, colours, materials and details. Show the item alone, centred, large, filling most of the square, slight three-quarter angle. No person, no body, no hands, no head. Plain flat green background. No shadow, no text, no frame.
+```
+
+| Item | Ref | Item line (paste after the shared text) |
+|---|---|---|
+| espada | ref_espada.png | The sword lying diagonally, point to the upper right. Remove the hand completely and paint the full dark leather grip and round pommel where the hand was. |
+| arquebus | ref_arquebus.png | The matchlock arquebus lying diagonally, muzzle to the upper right. Remove the hand completely and paint the full walnut stock where the hand was. |
+| rodela | ref_rodela.png | The round steel shield seen from the front, slightly turned, the whole rim visible. |
+| morion | ref_morion.png | The morion helmet alone, empty, seen from the side and slightly below so its dark padded interior shows under the brim. No hair, no head, nothing hanging below the brim. |
+| cabasset | ref_cabasset.png | The cabasset helmet alone, empty, seen from the side and slightly below so its dark padded interior shows under the brim. No hair, no head, nothing hanging below the brim. |
+| breastplate | ref_breastplate.png | Only the steel breastplate with its attached red sleeves, empty, as if on an invisible stand, the openings for neck and arms showing the dark inside. No legs, no hose, no boots, no fists. |
+| buffcoat | ref_buffcoat.png | Only the leather buff coat with its red sleeves, bandolier and belt, empty, as if on an invisible stand, the collar and sleeve openings showing the dark inside. No legs, no boots, no fists. |
+
+Check before downloading: the item is whole (no cropped tips), no hand or body parts,
+same colours as the reference. Send the 7 results back; art removes the background,
+fits each to 128 × 128 and runs an icon sheet check at real slot size.
+
+Icon names are provisional until design gives item ids (design handoff §10.3).

@@ -11,7 +11,7 @@ worn layer as the design reference, so both show exactly the same item.
 ## Playground steps (one edit per item, square 1:1 output)
 
 Upload `refs/ref_<item>.png` (a crop of the original full painting, so the item is whole), paste the shared text below, then the item's line.
-Model: Nano Banana 3 Edit (FLUX.3 Klein Image Editing or Krea 3 Edit if it runs out).
+Model of record for icons: **GPT 6 Luna** (fal Playground), as reported by the director. Use the same model for every icon so the set matches.
 
 Shared text (paste first):
 ```

@@ -25,6 +25,13 @@ for spec in sys.argv[3:]:
     fi = fit(item); m = X.changed(fi, fb)
     if kind == "armor": m &= yy > geo["neck_y"] - 6 * X.K
     if kind == "helmet": m &= (yy < geo["neck_y"] + 6 * X.K) & X.changed(fi, fb)
+    m = X.solid(m)
+    if kind in ("weapon", "helmet"):   # one solid piece: keep the largest part
+        lab, n = X.ndi.label(m)
+        if n: m = lab == (1 + int(np.argmax(X.ndi.sum(m, lab, range(1, n + 1)))))
+    if kind == "armor":                # close gaps where cloth/leather matches the skin underneath
+        m = X.ndi.binary_fill_holes(X.ndi.binary_closing(m, iterations=10)) & (fi[..., 3] > 40)
     X.save(fi, m, f"{OUT}/{aid}.png")
+    if kind == "armor": X.tint_mask(f"{OUT}/{aid}.png", f"{OUT}/{aid}_mask.png")
     ys, xs = np.where(m)
     print(f"{aid}: offset {arg[0]},{arg[1]} scale {arg[2]}; layer bbox x {xs.min()/X.K:.0f}-{xs.max()/X.K:.0f}, y {ys.min()/X.K:.0f}-{ys.max()/X.K:.0f}")

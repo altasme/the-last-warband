@@ -21,8 +21,25 @@ def align(a, ref):
                 bb = b0[2 * P - dy:2 * P - dy + rp.shape[0], 2 * P - dx:2 * P - dx + rp.shape[1]]
                 e = np.abs(bb - rp).sum()
                 if e < best: best, arg = e, (dx * 4, dy * 4, sc)
-    out = Image.new("RGBA", (a.shape[1], a.shape[0])); out.alpha_composite(_scaled(to_img(a), arg[2]), (arg[0], arg[1]))
+    # fine pass: 1 px steps around the coarse result, at full resolution on the alpha + luminance
+    sa = np.asarray(_scaled(to_img(a), arg[2])).astype(np.float32)
+    lum = lambda x: x[..., :3].mean(-1) * (x[..., 3] / 255)
+    la, lr = lum(sa), lum(ref); best = 1e18; fine = (arg[0], arg[1])
+    Q = 4; core = (slice(16, -16), slice(16, -16))
+    for dy in range(arg[1] - Q, arg[1] + Q + 1):
+        for dx in range(arg[0] - Q, arg[0] + Q + 1):
+            e = np.abs(np.roll(np.roll(la, dy, 0), dx, 1)[core] - lr[core]).mean()
+            if e < best: best, fine = e, (dx, dy)
+    arg = (fine[0], fine[1], arg[2])
+    out = Image.new("RGBA", (a.shape[1], a.shape[0])); out.alpha_composite(to_img(sa), (arg[0], arg[1]))
     return np.asarray(out).astype(np.float32), arg
+def solid(m, min_area=600):
+    """Drop speckle: keep connected parts of at least min_area px (at 4x)."""
+    lab, n = ndi.label(m)
+    if n == 0: return m
+    areas = ndi.sum(m, lab, range(1, n + 1))
+    keep = np.isin(lab, [i + 1 for i, a in enumerate(areas) if a >= min_area])
+    return keep
 def make_fit(bare):
     a5 = bare[..., 3] > 40; ys, xs = np.where(a5); top, bot = ys.min(), ys.max()
     s = (GUIDE_FEET - GUIDE_TOP) * K / (bot - top)
@@ -49,3 +66,14 @@ def save(arr, mask, path):
     a = arr.copy(); a[..., 3] = np.where(mask, a[..., 3], 0)
     a[..., 1] = np.minimum(a[..., 1], np.maximum(a[..., 0], a[..., 2]) + 6)   # despill green-screen fringe
     to_img(a).resize((192, 256), Image.LANCZOS).save(path)
+
+def tint_mask(layer_path, out_path):
+    """G = red cloth, B = ochre/yellow trim, from the painted colours (ENG-13)."""
+    arm = np.asarray(Image.open(layer_path).convert("RGBA")).astype(np.float32)
+    hsv = np.asarray(Image.fromarray(arm[..., :3].astype(np.uint8)).convert("HSV")).astype(np.float32)
+    hue, sat, val = hsv[..., 0] * 360 / 255, hsv[..., 1], hsv[..., 2]
+    on = (arm[..., 3] > 40) & (sat > 70) & (val > 90)
+    mk = np.zeros_like(arm); mk[..., 3] = arm[..., 3]
+    mk[..., 1] = np.where(on & ((hue < 12) | (hue > 340)) & (sat > 120), 255, 0)
+    mk[..., 2] = np.where(on & (hue >= 36) & (hue < 60), 255, 0)
+    Image.fromarray(mk.astype(np.uint8), "RGBA").save(out_path)

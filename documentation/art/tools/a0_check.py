@@ -22,7 +22,7 @@ if COMBOS_FILE: COMBOS = [tuple(c) for c in json.load(open(COMBOS_FILE))]
 if not os.path.exists(f"{L}/head_02.png"):   # only one head painted: reuse it
     COMBOS = [(l, [("head_01" if n == "head_02" else n) for n in ns]) for l, ns in COMBOS]
 COMBOS = [c for c in COMBOS if all(os.path.exists(f"{L}/{n}.png") for n in c[1])]
-FULL = max(COMBOS, key=lambda c: len(c[1]))[1]
+FULL = COMBOS[0][1] if COMBOS_FILE else max(COMBOS, key=lambda c: len(c[1]))[1]
 def stack(names, tint=None):
     flags = {}
     for n in names:
@@ -32,7 +32,7 @@ def stack(names, tint=None):
         if n.startswith("hair_") and flags.get("hides_hair"): continue
         if n.startswith("beard_") and flags.get("hides_beard"): continue
         im = lay(n)
-        if tint and n == ARM and os.path.exists(f"{L}/{n}_mask.png"):
+        if tint and n.startswith("armor_body_") and os.path.exists(f"{L}/{n}_mask.png"):
             g = Image.open(f"{L}/{n}_mask.png").convert("RGBA").getchannel("G")
             lum = im.convert("L").convert("RGB")
             col = ImageChops.multiply(lum, Image.new("RGB", im.size, tint)).point(lambda v: min(255, int(v * 1.7)))

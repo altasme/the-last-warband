@@ -1,8 +1,70 @@
 [
- ["Arquebusier, full kit", ["body_male_01", "armor_body_castilian_buffcoat_01", "head_01", "beard_full_01", "hair_short_01", "helmet_castilian_cabasset_01", "weapon_arquebus_01"]],
- ["Arquebusier, head 2, no helmet", ["body_male_01", "armor_body_castilian_buffcoat_01", "head_02", "hair_short_01", "weapon_arquebus_01"]],
- ["Mix: breastplate + cabasset + arquebus", ["body_male_01", "armor_body_castilian_breastplate_01", "head_01", "beard_full_01", "hair_short_01", "helmet_castilian_cabasset_01", "weapon_arquebus_01"]],
- ["Mix: buff coat + morion + sword + shield", ["body_male_01", "armor_body_castilian_buffcoat_01", "head_01", "beard_full_01", "hair_short_01", "helmet_castilian_morion_01", "weapon_espada_01", "shield_castilian_rodela_01"]],
- ["Rodelero (A0)", ["body_male_01", "armor_body_castilian_breastplate_01", "head_01", "beard_full_01", "hair_short_01", "helmet_castilian_morion_01", "weapon_espada_01", "shield_castilian_rodela_01"]],
- ["Bare + arquebus", ["body_male_01", "head_02", "weapon_arquebus_01"]]
+ [
+  "Arquebusier, full kit",
+  [
+   "body_male_01",
+   "armor_body_castilian_buffcoat_01",
+   "head_01",
+   "beard_full_01",
+   "hair_short_01",
+   "helmet_castilian_cabasset_01",
+   "weapon_arquebus_01"
+  ]
+ ],
+ [
+  "Arquebusier, head 2, no helmet",
+  [
+   "body_male_01",
+   "armor_body_castilian_buffcoat_01",
+   "head_02",
+   "hair_short_01",
+   "weapon_arquebus_01"
+  ]
+ ],
+ [
+  "Mix: breastplate + cabasset + arquebus",
+  [
+   "body_male_01",
+   "armor_body_castilian_breastplate_01",
+   "head_01",
+   "beard_full_01",
+   "hair_short_01",
+   "helmet_castilian_cabasset_01",
+   "weapon_arquebus_01"
+  ]
+ ],
+ [
+  "Mix: buff coat + morion + sword + shield",
+  [
+   "body_male_01",
+   "armor_body_castilian_buffcoat_01",
+   "head_01",
+   "beard_full_01",
+   "hair_short_01",
+   "helmet_castilian_morion_01",
+   "weapon_espada_01",
+   "shield_castilian_rodela_01"
+  ]
+ ],
+ [
+  "Rodelero (A0)",
+  [
+   "body_male_01",
+   "armor_body_castilian_breastplate_01",
+   "head_01",
+   "beard_full_01",
+   "hair_short_01",
+   "helmet_castilian_morion_01",
+   "weapon_espada_01",
+   "shield_castilian_rodela_01"
+  ]
+ ],
+ [
+  "Bare + arquebus",
+  [
+   "body_male_01",
+   "head_02",
+   "weapon_arquebus_01"
+  ]
+ ]
 ]

@@ -21,3 +21,9 @@ python documentation/art/tools/a0_check.py <layers_dir> documentation/art/a0/env
 `combos.json` includes cross-mixes with the Rodelero's kit, to prove that items swap between units.
 
 **Culture/history PH:** the buff coat, bandolier and cabasset are generic mid-16th-century Spanish arquebusier kit. Confirm against design's DES-1b Castilian brief.
+
+## Result (2026-12-11)
+- `a2_check_arquebusier.png`: the full kit, head 2, and cross-mixes with the A0 Rodelero kit (breastplate + cabasset + arquebus, buff coat + morion + sword + shield) all assemble at zoom 0.75, 1.0 and 1.5, facing right and mirrored. The G tint works on the sleeves.
+- `layers/`: buff coat (+ mask), cabasset (+ `hides_hair`), arquebus. `painted/` holds the 3 sources. `extract_report.txt` has the alignment.
+- **To fix:** the buff coat has boot tops but bare feet. Redo A1 from `painted/a1_buffcoat.png` with "boots that cover his feet completely", then re-extract against t5.
+- The arquebus source came back at 2× resolution. A fine-alignment pass and speck removal handle it.

@@ -1,0 +1,21 @@
+# Asset manifest
+
+Status: `wip` = delivered for testing, may be repainted under the same id; `final` = signed off. Files live in `documentation/art/…` until A0 sign-off, then in `assets/` under the same art id.
+
+| art_id | category | used by (data id, if known) | milestone | status | notes |
+|---|---|---|---|---|---|
+| body_male_01 | body | all combat humans | A0 | wip | Painted base body; defines rig v1 (CR-ART-03) |
+| head_01 | head | | A0 | wip | |
+| head_02 | head | | A0 | wip | Too close to head_01; redo |
+| hair_short_01 | hair | | A0 | wip | |
+| beard_full_01 | beard | | A0 | wip | |
+| armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B) |
+| helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair |
+| weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01 |
+| shield_castilian_rodela_01 | shield | shield.rodela | A0/A2 | wip | Centre (146, 125) |
+| armor_body_castilian_buffcoat_01 | armor_body | | A2 | in progress | Arquebusier |
+| helmet_castilian_cabasset_01 | helmet | | A2 | in progress | hides_hair |
+| weapon_arquebus_01 | weapon | weapon (arquebus, DES-1) | A2 | in progress | 2H; both fists; R mask pending |
+| fx_slash_01 | fx | skills with damage_type cut | A0 | wip | Code-built; repaint |
+| tile_grassland_01 | tile | biome.grassland | A0 | wip | Code-built; repaint |
+| skirt_grassland_01 | skirt | biome.grassland | A0 | wip | Code-built; repaint |

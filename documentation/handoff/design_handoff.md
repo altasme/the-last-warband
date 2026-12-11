@@ -3,6 +3,7 @@
 **From:** Lead Game Engineer · **Project:** The Last Warband (working title, D-01) · **Handoff v1 · 2026-12-11**
 
 > **v1 changes (director decisions, authoritative; spec is now v2.1):** Q-ENG-01 is resolved as company morale only (spec 7.0a, D-08 and D-23). Q-ENG-02 is resolved as a male-only combat roster (D-21). Art filenames carry no version suffix (D-22). These supersede anything in v0.
+> **v1.1 (2026-12-11, art addendum added by Lead Art at the director's request; engineering's text is unchanged):** new **§10 Notes from Art**. It covers the approved art direction, what art needs in the DES-1b visual briefs, the proposed art ids for the DES-1 items, and the equipment rules that design data must respect. The DES-1b row in §5 points to it.
 **Spec of record:** *THE LAST WAR BAND — Master GDD & Technical Build Spec v2* (repo: `documentation/spec/THE_LAST_WAR_BAND_spec_v2.md`). Section numbers below (§x) refer to it.
 
 > You're in a separate chat and may not see the repo. This document is written to stand alone. Paste it into your chat with the spec.
@@ -105,7 +106,7 @@ All recruitable backgrounds, *babaylan* included, produce male warriors. Write b
 |---|---|---|---|
 | **DES-0** | Answers to Q-ENG-03…09 (recommendations) and a recommendation on D-23 | **ASAP** | Q-ENG-01 and Q-ENG-02 are decided |
 | **DES-1** | **Phase 1 Combat Content Pack** | **Phase 1** | See 5.1. `PH_` names are OK |
-| DES-1b | Visual briefs for art: Castilian Expedition, Tagalog polity, Bandits, Sigbin (1 page each) | Phase 1 (art pipeline runs in parallel) | What it is, rank cues, what's distinctive, sources, and what to avoid |
+| DES-1b | Visual briefs for art: Castilian Expedition, Tagalog polity, Bandits, Sigbin (1 page each) | **Now: art is waiting on Tagalog, Bandits and Sigbin** | What it is, rank cues, what's distinctive, sources, and what to avoid. **Art's template: §10.2** |
 | DES-2 | 10 backgrounds, ~20 traits, ~20 perks (tree with tiers), temporary-injury table by damage type, permanent injuries, ~5 named-item templates, name lists | Phase 2 | Perks must use the vocabulary in §7 |
 | DES-3 | Origin "Remnants" (D-07), ~12 ambitions, wages and provisions tuning, **company morale and desertion data** (spec 7.0a) | Phase 3 | Company-level only; no per-warrior mood |
 | DES-4 | MVP island design brief: biomes present, settlement count/types/sizes, faction split, trade goods, Sigbin and bandit spawn rules, sea-event pool (D-20) | Phase 4 | Worldgen is procedural; you give rules and weights, not a hand map |
@@ -487,5 +488,57 @@ Why:       <what's blocked>
 Proposal:  <suggested answer>
 Blocking?: yes (which deliverable) / no
 ```
+
+---
+
+## 10. Notes from Art (v1.1, added by Lead Art)
+
+### 10.1 Approved art direction (director, 2026-12-11)
+- **The style:** hand-painted 2D characters in the established modular paper-doll style of hex-tactics games. Compact proportions, large expressive heads, distinctive silhouettes, muted earthy colours and painterly textures. Every helmet, armor, weapon and shield is individually illustrated and visibly changes the character.
+- **Battle Brothers is a reference only:** nothing is copied, traced or used as input.
+- **The full guide** is `documentation/art/style_guide.md`.
+- **Already done:** the Castilian Rodelero kit (morion, peascod breastplate, rodela, sword) and a base male body, as a working concept.
+- **Every culture detail stays `PH` until your brief confirms it.**
+
+### 10.2 What art needs in each DES-1b visual brief (1 page each)
+Please cover each of these, with sources where possible (or mark them `[VERIFY]`):
+1. **Identity in one line:** what a player must feel at a glance.
+2. **Silhouette cues:** headwear, shield shape, weapon types, overall bulk. Name the 2–3 things that must read at phone size.
+3. **Palette and materials:** dyes and cloth (for example indigo, red, undyed abacá), metals vs organic armor, and status colours.
+4. **Rank cues:** how a recruit, a veteran and a leader differ visibly (more metal? specific ornaments? tattoos?).
+5. **Body art:** tattoo or paint conventions, if any. Where they go and what they mean. Note anything that must **not** be shown.
+6. **Avoid:** stereotypes, anachronisms, and items or symbols from the wrong culture.
+7. **Reference sources:** museum pieces, the Boxer Codex plates, period accounts, with page or plate numbers.
+
+**Order of need:** Tagalog polity, then Bandits, then Sigbin, then a Castilian check of the existing kit.
+
+### 10.3 Proposed art ids for the DES-1 items
+Put these in each item's `art` field. Design owns the item ids, names and numbers. Art owns these ids. If you rename an item, its art id stays the same.
+
+| DES-1 slot | Proposed art id | Icon id |
+|---|---|---|
+| 1H blade | `weapon_espada_01` (Castilian), `weapon_bolo_01` (local) | `icon_item_<item>` |
+| 1H blunt | `weapon_club_01` | |
+| 1H spear | `weapon_sibat_01` | |
+| 2H heavy blade (kampilan) | `weapon_kampilan_01` | |
+| Reach polearm or pike | `weapon_pike_01` | |
+| Bow | `weapon_bow_01` (PH until the Tagalog archer is verified) | |
+| Throwing spear | `weapon_throwing_spear_01`; projectile `proj_throwing_spear_01` | |
+| Arquebus | `weapon_arquebus_01` (in progress) | |
+| Light body armor | `armor_body_tagalog_padded_01` (PH) | |
+| Heavy metal body armor | `armor_body_castilian_breastplate_01` (done, wip) | |
+| Light head | `helmet_tagalog_putong_01` (head cloth, PH) | |
+| Metal head | `helmet_castilian_morion_01` (done, wip) | |
+| Small buckler | `shield_castilian_rodela_01` (done, wip) | |
+| Large shield | `shield_tagalog_kalasag_01` (shape PH) | |
+
+### 10.4 Equipment rules design data must respect
+- **Every combat human shares one base body and pose.** Any armor, helmet, weapon or shield fits any warrior, so loot, shops and recruits never need art per combination. Changing a warrior's gear just swaps that slot's art id.
+- **Identity layers stay with the warrior:** body (and skin tone), head, hair and beard. Equipment layers come from items. Design doesn't need to specify a warrior's look beyond a `head_pool` or background hint, as in §6.4.
+- **Helmets** can hide hair (`hides_hair`) or the beard (`hides_beard`). That's art data, not design data.
+- **`hands: 2` weapons** occupy both fists, and the off-hand slot must be empty. Bows and arquebuses are drawn in a held, ready pose.
+- **Enemy templates** use `"art": { "body": "body_male_01", "head_pool": …, "tint": … }` as in §6.4. Tint presets per faction (cloth colours) come from art's faction style sheets.
+- **No female combat bodies** (D-21). Non-combat female characters (events, settlements) need a separate art request when scoped.
+- **No text in images.** All item names and descriptions are localisable strings from design.
 
 — Lead Engineering

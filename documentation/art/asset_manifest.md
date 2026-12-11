@@ -12,11 +12,11 @@ Status: `todo` = not made yet; `wip` = delivered for testing, may be repainted u
 | hair_short_01 | hair | | A0 | wip | |
 | beard_full_01 | beard | | A0 | wip | |
 | armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B) |
-| helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair |
-| weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01 |
+| helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair. Cleanup: hair/skin bits under brim |
+| weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01. Cleanup: notch in blade |
 | shield_castilian_rodela_01 | shield | shield.rodela | A0/A2 | wip | Centre (146, 125) |
 | armor_body_castilian_buffcoat_01 | armor_body | | A2 | wip | Arquebusier; + _mask (G sleeves). Boots fixed (source a1b) |
-| helmet_castilian_cabasset_01 | helmet | | A2 | wip | hides_hair |
+| helmet_castilian_cabasset_01 | helmet | | A2 | wip | hides_hair. Cleanup: hair/skin bits under brim |
 | weapon_arquebus_01 | weapon | weapon (arquebus, DES-1) | A2 | wip | 2H; stock in the main fist, barrel over the off fist; R mask pending |
 | icon_item_espada | icon_item | weapon_espada_01 (worn layer) | A2 | todo | Separate painting; steps in a2/icons |
 | icon_item_arquebus | icon_item | weapon_arquebus_01 (worn layer) | A2 | todo | Separate painting; steps in a2/icons |

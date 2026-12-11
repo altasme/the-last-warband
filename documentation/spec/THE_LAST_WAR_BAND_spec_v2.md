@@ -4,7 +4,7 @@
 | Field | Value |
 |---|---|
 | Document type | Master game design + technical build specification |
-| Version | 2.1 (director decisions applied to v2, 2026-12-11) |
+| Version | 2.2 (director decisions applied to v2, 2026-12-11) |
 | Engine / language | Godot 4.x (stable) / GDScript |
 | Platforms | Android (primary, landscape); Windows PC (secondary, kept portable) |
 | Genre | Turn-based tactical mercenary-company sandbox RPG |
@@ -15,13 +15,17 @@
 
 ---
 
-## REVISION NOTES (v2 → v2.1)
+## REVISION NOTES (v2 → v2.2): DIRECTOR DECISIONS
 
-These are director decisions. They are authoritative and supersede any conflicting earlier note, open question or approval.
+These are director decisions. They are authoritative and supersede any conflicting earlier note, open question or approval, including the v2.1 "company morale" text, which is withdrawn.
 
-- **R-1. Male combat roster (D-21).** Recruitable combat warriors are male. Art produces male body sets only for the combat roster. The shared body outline, rig dimensions, attachment points and equipment compatibility rules are unchanged. There are no gender-based stat modifiers, and slots, combat rules and attribute progression are identical for every warrior. Female characters MAY appear in non-combat roles, events and settlement characters where the setting supports it. The babaylan background stays a recruitable background under this rule. *Changed:* 7.0, 7.3, 20.1, Appendix A.
-- **R-2. Individual mood stays deferred; company morale only (D-08, D-23).** There is no per-warrior mood or happiness simulation. A single **company morale** value (new 7.0a) carries the economic consequences: unpaid wages and empty provisions lower it, prolonged hardship raises desertion risk, restored pay and food let it recover, and ambitions raise it. Desertion removes the warrior from the roster. This uses only existing combat-morale states and doesn't add a new RPG system. *Changed:* Part II table, 6.2, 7.0, 7.0a (new), 7.1, 7.8, XI, 25.2, XXVI, Appendices A and B.
+- **R-1. Male combat roster (D-21).** Recruitable combat warriors are male. Art produces male body sets only for the combat roster. The shared body outline, rig dimensions, attachment points and equipment compatibility rules are unchanged. There are no gender-based stat modifiers, and slots, combat rules and attribute progression are identical for every warrior. Female characters MAY appear in non-combat roles, events and settlement characters where the setting supports it. *Changed:* 7.0, 7.3, 20.1, Appendix A.
+- **R-2. No company morale; economic hardship and desertion only (D-08, D-23).** There is no company morale meter and no per-warrior campaign mood. Individual **combat** morale (9.14) is unchanged. A separate, lightweight **economic hardship** state (7.0a) is driven by unpaid wages and missing provisions. Prolonged hardship raises desertion risk; restoring pay and food lets hardship recover. Hardship never touches combat morale. D-23 (company morale sets starting combat morale) is **rejected**. *Changed:* Part II table, 6.2, 7.0, 7.0a, 7.8, XI, 25.2, XXVI, Appendices A and B.
 - **R-3. Stable art filenames (D-22).** Asset filenames are lowercase snake_case with **no `_vNN` suffix**, and game data references them by that stable name. Git holds revision history. *Changed:* 20.3, Appendix A.
+- **R-4. Ambition reward (D-24, open).** Ambitions keep a company-wide morale-related reward, but its form is **undecided**. A temporary starting-morale bonus is a candidate and MUST NOT be implemented until its interaction with combat morale (9.14) is defined. *Changed:* Part II table, 6.2, Appendix A.
+- **R-5. Deserter equipment (D-25).** This follows BB's difficulty-based behaviour, as checked by the director. By default the deserter leaves and their equipment returns to the stash. A harder difficulty MAY make deserters take their equipment. It's a data-driven difficulty parameter. *Changed:* 7.0a, Appendix A.
+- **R-6. Ritual-specialist background (D-27, open).** The playable "babaylan" background is withdrawn pending research. Historical *babaylan*/*baylan* (Visayan) and *catalonan* (Tagalog) were predominantly women. Male practitioners are documented regionally: *asog* in Visayan sources and *bayog*/*bayoguin* in Tagalog sources. Those sources describe them as dressing as women for ritual. A male-compatible background MUST use region-specific terms and cited sources, and MUST NOT present any of these as a generic male occupation. *Changed:* revision note 9, 5.1, 7.3, XIV, Appendices A and B, `data/_sources.md`.
+- **R-7. Open items stay open.** Q-ENG-03 to Q-ENG-09 (handoff documents) and every Appendix A entry not marked DECIDED stay open. A "recommended default" is a working assumption for building, **not** an approval.
 
 ## REVISION NOTES (v1 → v2)
 
@@ -42,7 +46,7 @@ Read this first. Each change gives its reason, so the reasoning stays with the d
 8. **Exonym faction names flagged.** "Moro" (from Spanish *moros*, "Moors") and "Pintados" ("painted ones") are Spanish names for these peoples, and the peoples themselves would not have used them in 1570. v2 keeps them as the **Castilian-perspective / UI working names** and requires an in-world self-name for each faction (Decision D-11).
 9. **Two hostile groups reframed to avoid harmful stereotypes.**
    - *Headhunting Tribesmen* → **Blood-Feud Raiders**. Headhunting was practiced by several groups across the islands, Visayans included, so it is not a Cordillera trait. v1 drew the "barbarian enemy" and the Highland Clans faction from the same people, which casts one real people as the game's savages. The raiders are now a multi-origin outlaw band defined by feud and exile, not by ethnicity.
-   - *Babaylan Insurgents* → **Cult of the Devouring Moon** (working name). Babaylan were ritual specialists, often women, and in the 1620s some later led revolts against Spanish rule (e.g. Tamblot in Bohol). Mapping them onto BB's cultists makes indigenous spiritual leaders, and anti-colonial resistance, the evil cult. v2 makes the cult a fictional apocalyptic sect tied to the Bakunawa myth. Babaylan appear as a recruitable background and in events, not as an enemy faction.
+   - *Babaylan Insurgents* → **Cult of the Devouring Moon** (working name). Babaylan were ritual specialists, predominantly but not exclusively women (male practitioners, e.g. Visayan *asog*, are documented; see 7.3 and R-6), and in the 1620s some later led revolts against Spanish rule (e.g. Tamblot in Bohol). Mapping them onto BB's cultists makes indigenous spiritual leaders, and anti-colonial resistance, the evil cult. v2 makes the cult a fictional apocalyptic sect tied to the Bakunawa myth. Ritual specialists appear in events and (subject to D-27) as a regionally named recruitable background, not as an enemy faction.
 10. **The Highland Archer is flagged as likely ungrounded.** Sources on Cordillera warfare stress spears (thrust and thrown), head-axes and long shields rather than archery. v2 marks this for research before content is made.
 11. **Throwing weapons are raised in priority.** Thrown spears were a major ranged weapon in many island contexts, and BB already supports throwing weapons, so this is a faithful mechanic with a grounded setting.
 12. **Local gunpowder noted.** Bronze swivel guns (*lantaka*) and local cannon founding (e.g. Panday Pira, associated with Rajah Sulayman's Maynila) mean firearms aren't solely Castilian. They're added as rare or stationary content, not as a new system.
@@ -114,7 +118,7 @@ The mechanical baseline is **Battle Brothers base game plus the systems listed a
 | Backgrounds, traits | Base | **IN** | |
 | Injuries (temporary + permanent) | Base | **IN** | |
 | Contracts, renown, faction relations | Base | **IN** | |
-| Ambitions | Base | **IN** | Company goals → renown + company morale (7.0a) |
+| Ambitions | Base | **IN** | Company goals → renown + a company-wide morale-related reward (form pending, D-24) |
 | Late-game crises | Base | **IN** | Setting-specific crises, see 6.3 |
 | Named/legendary items | Base | **IN** | Small pool at 1.0 |
 | Day/night vision in combat | Base | **IN** | |
@@ -125,7 +129,7 @@ The mechanical baseline is **Battle Brothers base game plus the systems listed a
 | Origins / scenarios | *Warriors of the North* | **IN (1 origin)** | System supports more |
 | Firearms | *Blazing Deserts* | **IN** | Arquebus, lantaka |
 | Retinue / followers | *Blazing Deserts* | OUT (post-1.0) | [D-09] |
-| Individual mood system | Later update | **OUT (deferred) [D-08]** | Replaced for 1.0 by a single company morale value (7.0a) |
+| Individual mood system | Later update | **OUT (deferred) [D-08]** | No company morale either. Economic hardship and desertion only (7.0a) |
 | Paid sea passage between ports | — | **IN** | Archipelago requirement; see 3.5 |
 
 [VERIFY] Confirm the DLC attribution above during the mechanics research task (Part XXIX-B).
@@ -306,7 +310,7 @@ All hostile groups use the shared combat engine.
 
 **Wokou Corsairs (BB: sea raiders).** Multinational East and Southeast Asian pirates. *Historical anchor:* the 1574 Limahong fleet. Units: Corsair, Corsair Archer, Veteran, Armored Corsair, Captain. They spawn near coasts, ports and sea lanes, and MAY land as a **crisis** (6.3). AI: coordinated, focus fire, and retreat to their ships when losing.
 
-**Cult of the Devouring Moon (BB: Cultists).** *Replaces v1 "Babaylan Insurgents".* A fictional apocalyptic sect that worships the Bakunawa and seeks to let it swallow the moon. Its members come from every faction and class. Units: Initiate, Zealot, Moon-Priest, Veteran, Hierophant. AI: suicidal zeal, ritual buffs, and they MAY summon or attract Bakunawa spawn. **Babaylan** appear elsewhere as a recruitable background (healer/ritualist) and as neutral or positive event characters.
+**Cult of the Devouring Moon (BB: Cultists).** *Replaces v1 "Babaylan Insurgents".* A fictional apocalyptic sect that worships the Bakunawa and seeks to let it swallow the moon. Its members come from every faction and class. Units: Initiate, Zealot, Moon-Priest, Veteran, Hierophant. AI: suicidal zeal, ritual buffs, and they MAY summon or attract Bakunawa spawn. **Babaylan** and other regional ritual specialists appear elsewhere as neutral or positive event characters. A male-compatible, regionally named ritual-specialist recruit background is pending research (D-27, 7.3).
 
 ## 5.2 Supernatural Hostiles
 
@@ -343,7 +347,7 @@ Contracts are optional. There is no linear story.
 ## 6.2 Ambitions (NEW, BB base system)
 
 - The player picks one company goal at a time from an offered set (e.g. "Have 12 warriors", "Earn 5,000 gold", "Defeat a Kapre", "Gain Friendly relations with any faction").
-- Completing an ambition grants renown and a company morale boost (7.0a). Ambitions are data-driven.
+- Completing an ambition grants renown and a company-wide morale-related reward. **Its form is pending (D-24).** A temporary starting-morale bonus is a candidate, but it MUST NOT be implemented until its interaction with the combat morale rules (9.14) is defined. Until then, ambitions grant renown only. Ambitions are data-driven.
 
 ## 6.3 Late-Game Crises (NEW, BB base system)
 
@@ -370,24 +374,35 @@ Difficulty rises with campaign day and company strength (BB-style). The scaling 
 
 ## 7.0 Company
 
-The company holds funds, inventory, provisions, tools, medicine, ammunition, roster, formation, renown, **company morale (7.0a)**, faction relations, ambitions and history.
+The company holds funds, inventory, provisions, tools, medicine, ammunition, roster, formation, renown, **economic hardship state (7.0a)**, faction relations, ambitions and history.
 
 - **Recruitable combat warriors are male (D-21).** Every warrior uses the same equipment slots, combat rules and attribute progression. There MUST NOT be gender-based stat modifiers. Female characters MAY appear in non-combat roles (events, settlement characters, contract givers) where the setting supports it.
 
 - **Roster cap:** 20. **Deployed in battle:** up to 12 [D-05]. The rest are in reserve and don't fight.
 - **Formation screen:** a BB-style grid for front line, back line and reserve. Deployment uses the formation.
 
-## 7.0a Company Morale (D-08, D-23)
+## 7.0a Economic Hardship and Desertion (D-08, D-25, D-26)
 
-There is **one** company-wide morale value. It is not per warrior and has no personality component. It exists only to carry economic consequences and ambition rewards.
+This is a lightweight campaign-level mechanism that carries the economic consequences of unpaid wages and missing provisions. **It is not a morale system.**
 
-- **Value:** integer 0–100, bucketed into tiers (names, cut-offs and starting value are design-tuned data).
-- **Falls:** on each day wages go unpaid (full or partial), and on each day provisions run out.
-- **Rises:** recovers daily toward its baseline while wages are paid and provisions are available. Completing an ambition grants a one-time boost.
-- **Desertion:** while the company is in **prolonged hardship** (consecutive days unpaid or unfed above a data-defined threshold) and company morale is in a low tier, a daily desertion roll (`campaign` RNG stream) MAY remove warriors. A deserter is removed from the roster with status `dismissed` (cause: desertion), and what happens to their equipped items follows BB's rule [VERIFY; until verified, equipped items leave with the deserter]. Desertion risk rises with hardship duration. Selection weights MAY use existing traits and backgrounds.
-- **Effect in combat [D-23]:** see Appendix A.
-- **MUST NOT:** per-warrior mood, daily mood events, or individual happiness calculations.
-- All thresholds, rates and boosts are data (`data/company/morale.tres`), not code constants.
+- **Separation from combat morale:** individual combat morale (9.14) is unchanged and exists only in battle. Hardship MUST NOT change any warrior's combat morale state, and combat morale MUST NOT carry into the campaign.
+- **Inputs:** each day wages go unpaid (fully or partly) and each day the company has insufficient provisions add to hardship.
+- **Recovery:** once wages and provisions are restored, hardship recovers over time.
+- **Desertion:** prolonged hardship raises desertion risk. A desertion check MAY remove a warrior. A deserter is removed from the roster (status `dismissed`, cause `deserted`) and recorded in the company history.
+- **Deserter equipment (D-25):** this is controlled by a difficulty parameter, `deserter_takes_equipment`. **Default (Easy and Normal behaviour): `false`, so equipment returns to the stash.** A harder difficulty MAY set it to `true`, if and when difficulty settings are defined (D-17, Q-ENG-08). Hard-difficulty behaviour MUST NOT be the default.
+- **Presentation:** the UI shows that the company is in hardship and why (unpaid wages, no provisions), and warns of desertion risk. It MUST NOT be shown as a morale meter.
+- **MUST NOT:** a company morale meter, per-warrior mood, daily mood events, personality simulation, or happiness calculations.
+
+**Tuning parameters: all PENDING (D-26, balancing).** They live in data (`data/company/hardship.tres`), never in code. Until design supplies them, engineering uses values tagged `PLACEHOLDER` for tests only. They aren't approved and must not ship.
+
+| Parameter | Status |
+|---|---|
+| Hardship levels and their thresholds | PENDING (design) |
+| Hardship accumulation per unpaid day / per unfed day | PENDING (design) |
+| Recovery rate after wages and provisions are restored | PENDING (design) |
+| When desertion checks occur (daily, at level change, …) | PENDING (design) |
+| Desertion probability per level and duration, and any modifiers (traits, backgrounds) | PENDING (design) |
+| `deserter_takes_equipment` per difficulty | DECIDED for default (`false`); other difficulties PENDING |
 
 ## 7.1 Warrior Record (MUST)
 
@@ -432,7 +447,7 @@ Proposed seeds:
 - slave/debt-bondsman (*alipin*; handle with care)
 - freeman (*timawa*)
 - warrior noble (*maharlika*, Tagalog; *timawa* also marked Visayan warrior status [VERIFY])
-- babaylan
+- ritual specialist: **PENDING D-27.** Regional name and description to come from research (e.g. Visayan *asog*, Tagalog *bayog*/*bayoguin* [VERIFY]). Not a generic "babaylan" background
 - smith
 - trader
 - deserter
@@ -441,7 +456,14 @@ Proposed seeds:
 - Chinese merchant's guard
 - exile
 
-All recruitable backgrounds produce male warriors (D-21). This includes *babaylan*: its description and sources MUST be written to fit that rule, and female babaylan MAY appear as event and non-combat characters.
+All recruitable backgrounds produce male warriors (D-21). A ritual-specialist background MUST:
+- be compatible with the male-only roster;
+- use the term attested for its region and recruit only in that region (regional terms are not interchangeable);
+- not present babaylan, or any regional term, as a generic male occupation across all regions;
+- preserve the documented nuance (e.g. the sources describe male practitioners as adopting women's dress for ritual);
+- cite credible sources in `data/_sources.md`.
+
+Female babaylan and *catalonan* MAY appear as event and non-combat characters.
 
 ## 7.4 Traits, 7.5 Perks
 
@@ -456,7 +478,7 @@ All recruitable backgrounds produce male warriors (D-21). This includes *babayla
 ## 7.7 Recruitment / 7.8 Dismissal
 
 - **Recruitment** depends on settlement type, faction, region, conditions and events. Before hiring, the player can see the background, visible traits, cost, wage and partial attribute info. BB-style hidden information is allowed; a "try-out" fee reveals more.
-- **Dismissal** removes the warrior, returns their equipment to stash, and MAY apply BB-style compensation or a company morale change (7.0a).
+- **Dismissal** removes the warrior, returns their equipment to stash, and MAY apply BB-style compensation. (BB's effect of dismissal on the rest of the company runs through mood, which is deferred under D-08. No substitute effect is added.)
 
 ---
 
@@ -675,8 +697,8 @@ Behavior profiles are **data** (weight sets): opportunist (bandits), berserker (
 # PART XI — ECONOMY
 
 - **Ledger:** every gold change is recorded with day, category and amount. The UI shows daily upkeep and income for the last 7 and 30 days.
-- **Wages:** paid daily. If funds are short, company morale falls (7.0a). Prolonged non-payment raises desertion risk. Thresholds are design-tuned data.
-- **Provisions:** eaten daily by headcount. Food types MAY have different shelf lives (BB) [D-15]. Running out lowers company morale (7.0a), and prolonged shortage raises desertion risk. Food types MUST NOT add per-warrior mood effects.
+- **Wages:** paid daily. If funds are short, the unpaid days feed economic hardship (7.0a), and prolonged hardship raises desertion risk. Thresholds are PENDING (D-26).
+- **Provisions:** eaten daily by headcount. Food types MAY have different shelf lives (BB) [D-15]. Running short feeds economic hardship (7.0a). Food types MUST NOT add mood or morale effects.
 - **Trade:** prices depend on settlement type, faction relation, conditions, supply and demand, and how much the player has recently bought or sold there. Trade goods are bought cheap where produced and sold where scarce (e.g. salt, cloth, porcelain, spices, gold, beeswax, abaca [VERIFY]).
 - **Repair:** tools are consumed to repair over days while camping or travelling. Settlements offer paid instant repair.
 - **Medicine:** speeds injury healing (BB). Temple or healer services sell treatment.
@@ -724,7 +746,7 @@ Each settlement has:
 # PART XIV — EVENTS AND ENCOUNTERS
 
 - Events are data-driven: id, trigger context (travel, settlement, camp, post-battle, recruitment, contract, location), conditions, weight, cooldown, text, choices, and effects (typed effect list).
-- Events MAY reference warriors by role (e.g. "a warrior with the *babaylan* background"). Character-specific events are a major source of emergent story.
+- Events MAY reference warriors by role (e.g. "a warrior with the *fisher* background"). Character-specific events are a major source of emergent story.
 - Events MUST NOT be hardcoded into UI. A single event screen renders any event.
 - **Encounter generation** considers region, biome, day, territory, crisis state, company strength and contract context.
 
@@ -975,7 +997,7 @@ Each phase MUST end with passing tests, an updated `implementation_status.md`, a
 | **0.5 — Mechanics research** | Evidence | `mechanics_reference.md` with every rule tagged VERIFIED (source) or PROPOSED | Every formula used in Phase 1 has a tag |
 | **1 — Hex combat prototype** | Core fight | Hex lib, pathfinding, LOS, ZoC, surround, initiative, AP, fatigue, morale, head/body, armor, injuries (temporary), status effects, AttackResolver, utility AI, retreat, combat suspend, **minimal item defs (8 weapons, 4 armors, 2 shields)**, placeholder paper-doll | Two teams of 6–12 fight to resolution; all rules covered by unit tests; same seed gives identical replay; 1,000 headless sims with no deadlock |
 | **2 — Characters & equipment** | Persistence | Warrior records, generator, backgrounds, traits, XP and levels, perks, permanent injuries, death and Fallen ledger, full inventory, bag slots, named items, writeback | Gear changes outcomes measurably in sims; injuries persist; the dead never return |
-| **3 — Company** | Management | Roster, formation, recruit, dismiss, stash, ledger, wages, provisions, repair, medicine, ambitions, company morale (7.0a) | 60-day headless economy sim runs; company morale falls and recovers with pay and food; desertion triggers only under prolonged hardship |
+| **3 — Company** | Management | Roster, formation, recruit, dismiss, stash, ledger, wages, provisions, repair, medicine, ambitions, economic hardship and desertion (7.0a) | 60-day headless economy sim runs; hardship accumulates and recovers with pay and food; desertion triggers only under prolonged hardship; deserter equipment follows the difficulty parameter |
 | **4 — Overworld** | World | Island generation + validation, roads, ports and sea passage, travel, day/night, roaming parties with LOD, encounters | 500 seeds generate valid worlds; travel state survives save/load |
 | **5 — Settlements & contracts** | Activity | Services, markets, conditions, contract state machines, negotiation, renown | Accept → complete → paid, end to end; failures cost relations |
 | **— MVP exit test (25.1) —** | | | **Go / no-go gate** |
@@ -999,7 +1021,7 @@ Art pipeline proof (paper-doll rig + 5 units) runs in parallel from Phase 1.
 # PART XXVI — TESTING
 
 - **Framework:** GdUnit4, run headless (`godot --headless`) in CI on every push.
-- **Unit tests:** hex math, pathfinding, LOS, ZoC, AP, fatigue, hit chance (including clamps and each modifier), damage and armor, morale transitions, company morale and desertion (7.0a), XP and leveling, inventory operations, economy, contract rewards, RNG stream isolation.
+- **Unit tests:** hex math, pathfinding, LOS, ZoC, AP, fatigue, hit chance (including clamps and each modifier), damage and armor, morale transitions, economic hardship and desertion (7.0a), XP and leveling, inventory operations, economy, contract rewards, RNG stream isolation.
 - **Integration tests:** battle build → resolve → writeback; recruit, dismiss and trade; contract complete and fail; worldgen validation; save/load round-trip of a full campaign (deep-equal check).
 - **Simulation tests:** a headless battle harness that runs N battles per matchup and reports win rate, average turns, deadlocks, per-weapon damage share and AI stalls. Imbalance thresholds are logged to `known_issues.md`.
 - **Save integrity tests:** mid-campaign, post-battle, after death, inventory, parties, contracts, version migration, corrupt-file recovery, suspend and resume.
@@ -1073,7 +1095,7 @@ The player can:
 
 # APPENDIX A — DECISION REGISTER
 
-Use the recommended default until the director overrides it. Record overrides in `documentation/decisions.md`.
+Use the recommended default as a **working assumption** until the director decides. A recommended default is **not an approval**: only rows marked DECIDED are decided. Record decisions in `documentation/decisions.md`.
 
 | ID | Decision | Recommended default | Why |
 |---|---|---|---|
@@ -1084,7 +1106,7 @@ Use the recommended default until the director overrides it. Record overrides in
 | D-05 | Roster / deployed cap | 20 / 12 | Matches the BB base game [VERIFY] and keeps phone battles readable. |
 | D-06 | Crisis start day | ~day 120 (data-tunable) | Gives an early and mid game first. |
 | D-07 | Launch origin | "Remnants": 4 veterans, low gold, a small debt | Teaches the loop with stakes. |
-| D-08 | Mood system | **DECIDED (director, v2.1): individual mood deferred.** Use company morale only (7.0a). No per-warrior mood, daily mood events or happiness calculations. | Keeps the economic consequences without expanding the morale system. |
+| D-08 | Mood system | **DECIDED (director): individual campaign mood deferred; no company morale.** Economic hardship and desertion only (7.0a). Combat morale (9.14) unchanged. | Keeps the economic consequences without a morale or happiness system. |
 | D-09 | Crafting, retinue | Post-1.0 | DLC-era systems; scope control. |
 | D-10 | Accessory slot | Include (amulets, charms, *anting-anting*) | Fits the setting well; cheap to add. |
 | D-11 | Faction self-names | Commission research and pick in-world endonyms; keep exonyms as Castilian dialogue only | Avoids colonial labels as primary identity. |
@@ -1099,7 +1121,11 @@ Use the recommended default until the director overrides it. Record overrides in
 | D-20 | Sea events | 1 roll per voyage, from a small event pool | Makes sea travel matter without a naval system. |
 | D-21 | Combat roster sex | **DECIDED (director, v2.1): male warriors only.** Male body sets only for the combat roster; the shared rig and equipment compatibility are kept; no gender-based stat modifiers. Female characters MAY appear in non-combat roles. | Director decision; supersedes any earlier note or approval. |
 | D-22 | Art filenames | **DECIDED (director, v2.1): no version suffix.** Stable lowercase snake_case filenames referenced by data; git holds history. | A repaint must not require a data change. |
-| D-23 | Company morale effect in combat | **OPEN.** Recommended default: the company morale tier sets each deployed warrior's *starting* combat morale state (9.14), e.g. high → Confident, normal → Steady, low → Wavering. No other combat effect. | Without some effect, the ambition morale boost has no gameplay value beyond buffering desertion. Uses only existing morale states. |
+| D-23 | Company morale sets starting combat morale | **REJECTED (director).** No company morale exists. Each warrior keeps the individual combat morale rules. | — |
+| D-24 | Ambition morale-related reward | **OPEN.** No approved default. A temporary starting-morale bonus is a candidate; don't implement it until its interaction with 9.14 is specified. Until then, ambitions grant renown only. | Avoids introducing a new system through the back door. |
+| D-25 | Deserter equipment | **DECIDED (director):** BB difficulty-based. Default: equipment returns to the stash. A harder difficulty MAY let deserters take it (data parameter). | Director checked BB's behaviour. |
+| D-26 | Hardship and desertion tuning | **DEFERRED to balancing.** All values PENDING and data-driven (7.0a table). | No arbitrary final values. |
+| D-27 | Ritual-specialist recruit background | **OPEN, pending research.** Candidate approach: region-specific backgrounds (e.g. Visayan *asog*, Tagalog *bayog*/*bayoguin*), each with its own sources, recruit regions and text. Requires Filipino reader review (3.1.6). | Historical accuracy; avoids a generic or male-default "babaylan". |
 
 ---
 
@@ -1117,7 +1143,7 @@ Use the recommended default until the director overrides it. Record overrides in
 - loot drop rule
 - stash size
 - deployment cap
-- company morale fall and recovery rates, and desertion thresholds (7.0a; design-tuned, BB values for reference only)
+- economic hardship levels, accumulation and recovery rates, desertion check timing and probability (7.0a; PENDING design balancing, BB values for reference only)
 - contract negotiation
 - XP split
 - renown tiers
@@ -1138,5 +1164,6 @@ Use the recommended default until the director overrides it. Record overrides in
 - musical instrument regions
 - slinger presence
 - faction endonyms
+- ritual-specialist terminology by region: *babaylan*/*baylan*, *asog* (Visayas), *catalonan*, *bayog*/*bayoguin* (Tagalog), and male practitioners' roles (D-27)
 
 Each item resolved goes into `mechanics_reference.md` or `data/_sources.md` with its citation.

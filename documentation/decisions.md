@@ -29,12 +29,18 @@ Status: **PROPOSED** = engineering's working default; it can be overturned by th
 
 | ID | Override | Date | Notes |
 |---|---|---|---|
-| D-08 | Individual mood system deferred. Use **company morale only** (spec 7.0a): unpaid wages and no provisions lower it, prolonged hardship raises desertion risk, recovery when restored, ambitions boost it. No per-warrior mood, daily mood events or happiness calculations. | 2026-12-11 | Supersedes Q-ENG-01 and the "Inspired" status proposal |
+| D-08 | Individual campaign mood deferred **and no company morale**. Economic hardship and desertion only (spec 7.0a). Individual combat morale (9.14) unchanged. No morale meter, mood events or happiness calculations. | 2026-12-11 | Supersedes Q-ENG-01 and the withdrawn v2.1 company morale text |
+| D-23 | **REJECTED:** company morale must not set starting combat morale. Each warrior keeps the individual combat morale rules. | 2026-12-11 | |
+| D-25 | Deserter equipment follows BB's difficulty-based behaviour: **default, equipment returns to the stash**. A harder difficulty MAY let deserters take it. Data parameter `deserter_takes_equipment`. | 2026-12-11 | Hard behaviour must not be the default |
+| D-26 | Hardship and desertion values are **deferred to balancing**. All parameters are data-driven and PENDING; test placeholders are tagged `PLACEHOLDER`. | 2026-12-11 | No arbitrary final values |
 | D-21 | **Male combat warriors only.** Male body sets only; shared rig and equipment compatibility kept; no gender-based stat modifiers. Female characters MAY appear in non-combat roles. | 2026-12-11 | Supersedes Q-ENG-02 and any earlier note or approval on this topic |
 | D-22 | **No `_vNN` suffix in art filenames**; stable lowercase snake_case referenced by data; git holds history. | 2026-12-11 | Confirms ENG-09 |
 
 ## Open decisions (director)
 
-| ID | Question | Recommended default |
+| ID | Question | Status / working assumption |
 |---|---|---|
-| D-23 | What company morale does in combat | The company morale tier sets each deployed warrior's starting combat morale state (spec 9.14). No other effect. |
+| D-24 | Form of the ambition's company-wide morale-related reward | **None approved.** A temporary starting-morale bonus is a candidate, but only once its interaction with spec 9.14 is fully defined. Until then, ambitions grant renown only. |
+| D-27 | Ritual-specialist recruit background (replaces generic "babaylan") | **None approved.** Pending research (`data/_sources.md`); candidate: region-specific backgrounds (*asog*, Visayas; *bayog*/*bayoguin*, Tagalog). Needs Filipino reader review. |
+| D-01, D-11 and every other Appendix A row not listed above as an override | Open. Spec Appendix A defaults are working assumptions, **not approvals** | — |
+| Q-ENG-03…09 (design handoff §3) | Open: arquebus reload, throwing ammo, currency and renown names, name lists, faction self-names, difficulty settings, hidden recruit stats | Engineering proposals in the handoff are **not** approved |

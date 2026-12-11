@@ -1,8 +1,8 @@
 # HANDOFF → Lead Game Design
 
-**From:** Lead Game Engineer · **Project:** The Last Warband (working title, D-01) · **Handoff v1 · 2026-12-11**
+**From:** Lead Game Engineer · **Project:** The Last Warband (working title, D-01) · **Handoff v2 · 2026-12-11**
 
-> **v1 changes (director decisions, authoritative; spec is now v2.1):** Q-ENG-01 is resolved as company morale only (spec 7.0a, D-08 and D-23). Q-ENG-02 is resolved as a male-only combat roster (D-21). Art filenames carry no version suffix (D-22). These supersede anything in v0.
+> **v2 changes (director decisions, authoritative; spec is now v2.2):** there is **no company morale**. Q-ENG-01 is resolved as economic hardship and desertion only (spec 7.0a), with combat morale unchanged. D-23 is rejected. The ambition reward is open (D-24). Deserter equipment returns to the stash by default (D-25). Hardship tuning is deferred to balancing (D-26). The playable "babaylan" background is withdrawn pending regional research (D-27). The male-only roster (D-21) and stable filenames (D-22) stand. Q-ENG-03…09 remain **open**: recommendations only, nothing is approved until the director decides.
 **Spec of record:** *THE LAST WAR BAND — Master GDD & Technical Build Spec v2* (repo: `documentation/spec/THE_LAST_WAR_BAND_spec_v2.md`). Section numbers below (§x) refer to it.
 
 > You're in a separate chat and may not see the repo. This document is written to stand alone. Paste it into your chat with the spec.
@@ -36,7 +36,7 @@
 **Hard guardrails (from the spec; violations get bounced)**
 - **No new systems** (§1.2, Rule 11). If design needs a mechanic that the vocabulary in §7 can't express, file a CR (format in §9). Don't invent rules inside text or numbers.
 - **No Battle Brothers names** in any player-facing text, including BB creature names (§1.3, D-19). Use the LWB terms (§2.1).
-- **Cultural integrity (§3.1):** no interchangeable cultures; no real ethnic group as a hostile *category*; no faith as the "evil side"; babaylan are a background or event figure, never an enemy faction; *alipin* is handled with care. Flag anything uncertain with `[VERIFY]` rather than inventing history (Rule 13).
+- **Cultural integrity (§3.1):** no interchangeable cultures; no real ethnic group as a hostile *category*; no faith as the "evil side"; ritual specialists (babaylan, catalonan, asog, bayog) are event figures or a regionally named background, never an enemy faction; *alipin* is handled with care. Flag anything uncertain with `[VERIFY]` rather than inventing history (Rule 13).
 - **Placeholders** have display names that start with `PH_` (e.g. `"name": "PH_Bamboo Spear"`). Ids never carry `PH_` and never change.
 - **Equipment is the dominant progression lever** (§XV). Character scaling must not make gear irrelevant.
 
@@ -64,12 +64,14 @@ The MVP scope is fixed by §25.1: **one island; Castilian Expedition + Tagalog p
 Bring your recommendation; the director decides. Each one notes what it blocks.
 
 **Q-ENG-01: Mood vs. desertion. ✅ DECIDED by the director (spec 7.0a, D-08).**
-Individual mood stays deferred. There is **one company morale value**: unpaid wages and empty provisions lower it, prolonged hardship raises desertion risk, restored pay and food let it recover, and ambitions boost it. Desertion removes the warrior from the roster. **Don't design** per-warrior moods, daily mood events or happiness calculations.
-*What design still owes (DES-3):* company morale tier names and cut-offs, the starting value, daily fall and recovery rates, the ambition boost size, the hardship threshold (days), desertion chance by tier and duration, and optional trait or background weights for who deserts.
-*Still open (D-23, director):* what company morale does in combat. Engineering recommends that the tier sets warriors' starting combat morale state. Give a recommendation.
+There is **no company morale and no campaign mood.** Individual combat morale (spec 9.14) is unchanged. A lightweight **economic hardship** state (spec 7.0a) is driven by unpaid wages and missing provisions. Prolonged hardship raises desertion risk, and hardship recovers when pay and food are restored. It's never shown as a morale meter and never affects combat morale. Deserters' equipment returns to the stash by default (D-25). A harder difficulty may differ (Q-ENG-08).
+*What design still owes (DES-3; D-26, deferred to balancing; give structure and starting proposals, clearly marked PROPOSED, not final values):* hardship levels and thresholds, accumulation per unpaid or unfed day, the recovery rate, when desertion checks occur, and desertion probability with any modifiers (traits, backgrounds).
+*Still open (D-24, director):* the form of the ambition's company-wide morale-related reward. A temporary starting-morale bonus is a candidate. If you recommend it, define exactly how it interacts with the combat morale rules (spec 9.14): which states, how long, how it stacks, and whether it can be lost. Don't recommend anything that amounts to a company morale system. (D-23, company morale setting starting morale, is **rejected**.)
 
 **Q-ENG-02: Combat roster sex. ✅ DECIDED by the director (D-21): male warriors only.**
-All recruitable backgrounds, *babaylan* included, produce male warriors. Write background text and sources to fit. There are no gender-based stat modifiers. Female characters may appear in **non-combat** roles (events, settlement characters, contract givers) where the setting supports it. Name lists (Q-ENG-06) for recruits are male names. Female names are needed only for event and non-combat characters.
+All recruitable backgrounds produce male warriors. There are no gender-based stat modifiers. Female characters may appear in **non-combat** roles (events, settlement characters, contract givers). Recruit name lists (Q-ENG-06) are male names; female names are needed only for event and non-combat characters.
+
+**Ritual-specialist background (D-27, open; owned by design).** The generic "babaylan" background is withdrawn. Start from the research in `data/_sources.md`: *baylan* (Visayan) and *catalonan* (Tagalog) were predominantly women. Male practitioners are documented as *asog* (Visayas) and *bayog*/*bayoguin* (Tagalog), and the sources say they dressed as women for ritual. Recommend whether to make **region-specific backgrounds** (each with its own recruit regions, text and sources) or none. Check the `TO-CHECK` primary sources first (Plasencia in Blair & Robertson vol. 7; Scott, *Barangay*; Brewer 2004). Don't make any term a generic male occupation, and don't treat regional terms as interchangeable.
 
 **Q-ENG-03: Arquebus reload model.** *(blocks DES-1)* §4.4 allows "multi-turn or high AP". Engineering recommends the BB approach: `shoot` empties the weapon, and a separate `reload` skill (AP cost set by you) reloads it. The loaded state is saved on the item instance. Confirm, or choose otherwise.
 
@@ -95,7 +97,7 @@ All recruitable backgrounds, *babaylan* included, produce male warriors. Write b
 | 2 | D-15 covers two unrelated topics (device floor and food types) | Treat as D-15a (device) and D-15b (food) |
 | 3 | §25.1 asks for ~25 items, while Phase 1 has 8 weapons, 4 armors and 2 shields | Phase 1 is a subset of the MVP 25 |
 | 4 | §4.2 "Archer [VERIFY]" (Tagalog) and §5.1 bandit "Archer/Slinger [VERIFY]" | Use `PH_` until research confirms; thrown spears are the safe default ranged option |
-| 5 | Ambition "morale boost" needed a system that D-08 defers | **Resolved:** company morale (spec 7.0a). Combat effect still open (D-23) |
+| 5 | Ambition "morale boost" needed a system that D-08 defers | **Resolved in part:** no company morale. Ambitions grant renown; the morale-related reward's form is open (D-24) |
 
 ---
 
@@ -103,11 +105,11 @@ All recruitable backgrounds, *babaylan* included, produce male warriors. Write b
 
 | ID | Deliverable | Due (engineering phase start) | Notes |
 |---|---|---|---|
-| **DES-0** | Answers to Q-ENG-03…09 (recommendations) and a recommendation on D-23 | **ASAP** | Q-ENG-01 and Q-ENG-02 are decided |
+| **DES-0** | Recommendations on Q-ENG-03…09, D-24 (ambition reward) and D-27 (ritual-specialist background) | **ASAP** | Recommendations only; the director decides |
 | **DES-1** | **Phase 1 Combat Content Pack** | **Phase 1** | See 5.1. `PH_` names are OK |
 | DES-1b | Visual briefs for art: Castilian Expedition, Tagalog polity, Bandits, Sigbin (1 page each) | Phase 1 (art pipeline runs in parallel) | What it is, rank cues, what's distinctive, sources, and what to avoid |
 | DES-2 | 10 backgrounds, ~20 traits, ~20 perks (tree with tiers), temporary-injury table by damage type, permanent injuries, ~5 named-item templates, name lists | Phase 2 | Perks must use the vocabulary in §7 |
-| DES-3 | Origin "Remnants" (D-07), ~12 ambitions, wages and provisions tuning, **company morale and desertion data** (spec 7.0a) | Phase 3 | Company-level only; no per-warrior mood |
+| DES-3 | Origin "Remnants" (D-07), ~12 ambitions, wages and provisions tuning, **economic hardship and desertion parameters** (spec 7.0a; D-26) | Phase 3 | Structure plus PROPOSED values; final numbers come from balancing |
 | DES-4 | MVP island design brief: biomes present, settlement count/types/sizes, faction split, trade goods, Sigbin and bandit spawn rules, sea-event pool (D-20) | Phase 4 | Worldgen is procedural; you give rules and weights, not a hand map |
 | DES-5 | 6 contract types as state machines; market weights; settlement conditions; renown tiers; negotiation rules | Phase 5 | |
 | DES-6 | **Balance targets** for the simulator | Phase 1 (combat) → Phase 3 (economy) | See 5.2 |
@@ -328,15 +330,15 @@ Equipment entries are `"<id>:<weight>"`, rolled per slot through the `loot` RNG 
 
 ```json
 [
-  { "id": "event.babaylan_tends_wounds",
+  { "id": "event.fisher_mends_nets",
     "context": "camp",
-    "conditions": [ { "type": "has_background", "value": "background.babaylan" },
+    "conditions": [ { "type": "has_background", "value": "background.fisher" },
                     { "type": "any_warrior_injured" } ],
-    "roles": { "healer": { "background": "background.babaylan" },
+    "roles": { "healer": { "background": "background.fisher" },
                "patient": { "injured": true } },
     "weight": 10, "cooldown_days": 30,
     "title": "Smoke and Leaves",
-    "text": "{healer.name} burns a bundle of leaves over {patient.name}'s wound and murmurs...",
+    "text": "{healer.name} stitches {patient.name}'s wound with net-mending twine...",
     "choices": [
       { "text": "Let them work.",
         "effects": [ { "type": "warrior_heal_injury", "role": "patient", "days": 3 } ],
@@ -382,8 +384,7 @@ Text placeholders: `{role.name}`, `{company.name}`, `{settlement.name}`, `{facti
     "desc": "Have 12 warriors in the company.",
     "available_if": [ { "type": "roster_size_lt", "value": 12 } ],
     "complete_if": [ { "type": "roster_size_gte", "value": 12 } ],
-    "rewards": [ { "type": "renown_add", "value": 50 },
-                 { "type": "company_morale_add", "value": 15 } ] } ]
+    "rewards": [ { "type": "renown_add", "value": 50 } ] } ]
 ```
 
 ```json
@@ -436,10 +437,10 @@ These are the building blocks your content may use. **Anything else needs a CR.*
 
 **Combat:** `target_adjacent_allies_gte`, `self_adjacent_enemies_gte`, `self_hp_pct_lte`, `target_hp_pct_lte`, `weapon_family`, `skill_tag`, `is_night`, `height_advantage`, `target_type` (`human`, `beast`, `armored`), `first_attack_this_turn`.
 
-**Campaign:** `has_background`, `has_trait`, `any_warrior_injured`, `roster_size_gte` / `roster_size_lt`, `gold_gte` / `gold_lt`, `day_gte`, `in_biome`, `in_settlement_type`, `faction_relation_gte` / `faction_relation_lt`, `renown_gte`, `flag_set` / `flag_unset`, `hostile_party_near`, `company_morale_gte` / `company_morale_lt`.
+**Campaign:** `has_background`, `has_trait`, `any_warrior_injured`, `roster_size_gte` / `roster_size_lt`, `gold_gte` / `gold_lt`, `day_gte`, `in_biome`, `in_settlement_type`, `faction_relation_gte` / `faction_relation_lt`, `renown_gte`, `flag_set` / `flag_unset`, `hostile_party_near`, `hardship_level_gte` / `hardship_level_lt` (spec 7.0a).
 
 ### 7.5 Campaign effect types (events, contracts, ambitions)
-`gold_add`, `provisions_add`, `item_give`, `item_take`, `warrior_add` (background, level), `warrior_remove` (`desert` / `die` / `leave`), `warrior_trait_add` / `warrior_trait_remove`, `warrior_injury_add`, `warrior_heal_injury`, `warrior_xp_add`, `warrior_hp_add`, `relation_add`, `renown_add`, `flag_set`, `start_combat` (party), `chain_event`, `offer_contract`, `company_morale_add` (company-wide only; spec 7.0a).
+`gold_add`, `provisions_add`, `item_give`, `item_take`, `warrior_add` (background, level), `warrior_remove` (`desert` / `die` / `leave`), `warrior_trait_add` / `warrior_trait_remove`, `warrior_injury_add`, `warrior_heal_injury`, `warrior_xp_add`, `warrior_hp_add`, `relation_add`, `renown_add`, `flag_set`, `start_combat` (party), `chain_event`, `offer_contract`. (The ambition morale-related reward type is pending D-24.)
 
 ---
 

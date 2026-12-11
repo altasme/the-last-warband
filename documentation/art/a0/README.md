@@ -6,7 +6,8 @@ Handoff §11 lists the A0 items: 1 male body, 2 heads, 1 hair, 1 beard, 1 body a
 |---|---|
 | Done (code) | `env_fx/fx_slash_01.png` (8 × 256 frames), `env_fx/tile_grassland_01.png`, `env_fx/skirt_grassland_01.png` |
 | Done | Guide layers (`src/`) and assembly check of the guides (`a0_check_guides.png`) |
-| Waiting | Painted character layers, made from `guides/g1..g9` in the fal Playground (steps below) |
+| Pass 1 | Painted: head_01, armor, helmet, sword, shield (`painted_pass1/`, check: `a0_check_painted_pass1.png`). Body painted but **rejected: no hands** |
+| Waiting | g1 body redo (with hands), g3 head_02, g4 hair + beard, g8 arquebus |
 
 ## Steps (fal Playground, free generations)
 

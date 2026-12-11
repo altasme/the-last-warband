@@ -1,0 +1,15 @@
+t2_no_kit aligned to previous step: offset 0,0 px (source res), scale 1.0
+t3_no_helmet aligned to previous step: offset 0,0 px (source res), scale 1.0
+t4_no_armor aligned to previous step: offset 0,0 px (source res), scale 1.0
+t5_bald aligned to previous step: offset 0,0 px (source res), scale 1.0
+t6_head_02 aligned to previous step: offset 0,0 px (source res), scale 1.0
+fitted to rig: scale 0.821
+  t1_master: canvas bbox x 40-166, y 25-234
+  t2_no_kit: canvas bbox x 40-157, y 25-234
+  t3_no_helmet: canvas bbox x 40-157, y 38-234
+  t4_no_armor: canvas bbox x 40-157, y 38-234
+  t5_bald: canvas bbox x 40-157, y 42-234
+  t6_head_02: canvas bbox x 40-157, y 42-234
+head: top y42, neck y85, x 64-120
+kit: 3 extra changed part(s) not used (e.g. scabbard), areas [2981, 1152, 918]
+measured grips: sword fist ~(87, 122), shield centre ~(146, 125)

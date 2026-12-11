@@ -24,3 +24,17 @@ Each step uploads the **previous step's result**, not the guide, except T1.
 | T6 (optional) | T5 result | `t6_head_02` |
 
 **Model order:** Nano Banana 3 Edit first, then Krea 3 Edit, then FLUX.3 Klein Image Editing. Keep one model for the whole chain if the free generations allow it.
+
+## Result (2026-12-11): PASS on assembly; director review pending
+
+- `a0_check_last_test.png`: every combination assembles at zoom 0.75, 1.0 and 1.5, facing right and mirrored. The reassembled figure matches the painted master.
+- `layers/`: body, head_01, head_02, hair, beard, armor (+ tint mask), helmet (+ `hides_hair`), sword and shield, each on the 192 × 256 canvas.
+- `painted_chain/`: the 6 source images (T1–T5 in Nano Banana 3 Edit / Krea 3 Edit, T6 in FLUX.3 Klein Image Editing). `extract_report.txt` has the alignment and the measured grip points.
+
+**Known issues**
+
+1. **The grip points moved.** The painted master holds the sword in the screen-left fist at about (87, 122) and the shield on the right at about (146, 125). The handoff rig has the main hand at (128, 152) and the off hand at (66, 146). To adopt this body, the anchors must change: a CR to engineering, possible only during A0.
+2. **The sword layer includes the gripping fist,** because the fist changes shape when the sword is removed. That's fine for one skin tone, but it needs an R (skin) mask or a skin-free grip before more skin tones exist.
+3. **The scabbard was dropped,** because it changed with the sword. It belongs in an armor/belt layer.
+4. **head_02 is only slightly different** from head_01. It needs a stronger edit for real variety.
+5. Not yet proven: equipment fitting a **second body**. Plan: make every new body by editing this body ("same pose, different build/skin"), and every new item by editing the bare body ("put on X"). The difference between the two images is then the new layer, in the same pose and on the same anchors.

@@ -1,5 +1,7 @@
 # A0 rig test
 
+> **Superseded (2026-12-15).** This first attempt (repainting separate code guides) was rejected: the pieces didn't share one design. Kept as a record only. The A0 result of record is `last_test/` (PASS, director-approved 2026-12-11), cleaned in `fixes/` (sword, helmets, head_02, clean cut). The arquebus is in `../a2/castilian_arquebusier/`. Still valid from this folder: `env_fx/` (effect strip, hex tile, skirt). The "Waiting" items and Playground steps below are not going to be done.
+
 Handoff §11 lists the A0 items: 1 male body, 2 heads, 1 hair, 1 beard, 1 body armor, 1 helmet (with `hides_hair`), a 1H weapon, a 2H weapon, 1 shield, 1 tint mask, 1 effect strip, and 1 hex tile with its skirt.
 
 | Status | Item |

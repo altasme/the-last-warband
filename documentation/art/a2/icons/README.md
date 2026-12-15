@@ -8,7 +8,7 @@ Rule (director, 2026-12-11): **every equippable item has two separate assets.**
 The icon is never cropped out of the worn layer. It is generated separately, using the
 worn layer as the design reference, so both show exactly the same item.
 
-## Playground steps (one edit per item, square 1:1 output)
+## Generation steps (one edit per item, square 1:1 output; run through the Gamelabs API)
 
 Upload `refs/ref_<item>.png` (a crop of the original full painting, so the item is whole), paste the shared text below, then the item's line.
 Model of record for icons: **Gamelabs Studio API** (GPT 6 Luna was the earlier Playground plan). Use one model for the whole set so it matches.

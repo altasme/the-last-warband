@@ -18,7 +18,7 @@
 
 ## 0. TL;DR
 
-1. **A0 rig test passes visually** (director review, 2026-12-11). One painted base character was split into 9 layers that reassemble exactly and composite at zoom 0.75, 1.0 and 1.5, facing right and mirrored. See `a0/last_test/a0_check_last_test.png`.
+1. **A0 rig test passes visually** (director review, 2026-12-11). One painted base character was split into 9 layers that reassemble exactly and composite at zoom 0.75, 1.0 and 1.5, facing right and mirrored. See `a0/fixes/check_clean_cut.png` (current clean layers).
 2. **The anchors must move before the rig locks:** see **CR-ART-03** in `change_requests.md`. Please regenerate the rig template from it and answer in `decisions.md`.
 3. **The art method is AI-assisted,** pending director approval (**CR-ART-01**). Every body and item is painted onto the **same base body in the same pose**, and the layer is the difference. That's what guarantees every item fits every body.
 4. **Weapon layers include the gripping fist(s).** Skin matching needs an answer on the masks (**Q-ART-01**).

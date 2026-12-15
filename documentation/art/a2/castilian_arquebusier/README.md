@@ -1,5 +1,7 @@
 # A2: Castilian Arquebusier (additive method)
 
+> **Status 2026-12-15:** done (`wip`, pending design's Castilian check, brief §6). The layers have been clean-cut and the cabasset's brim cleaned (`../../a0/fixes/README.md`); `a2_check_arquebusier.png` shows the earlier, uncleaned layers, and `../../a0/fixes/check_clean_cut.png` shows the current ones. Icons: `../icons/`.
+
 All three items are painted **onto the same bare A0 base** (`../../a0/last_test/painted_chain/t5_bald.png`), one item per image, never onto each other. Each layer is the difference from the base, so it lands on the A0 anchors (CR-ART-03) and fits every other layer.
 
 | Step | Upload | Save as | Layer |
@@ -8,7 +10,7 @@ All three items are painted **onto the same bare A0 base** (`../../a0/last_test/
 | A2 | t5_bald.png | `a2_cabasset` | `helmet_castilian_cabasset_01` (`hides_hair: true`) |
 | A3 | t5_bald.png | `a3_arquebus` | `weapon_arquebus_01` (includes both fists; R mask needed) |
 
-Model: Nano Banana 3 Edit, or Krea 3 Edit if it has run out. Use the same model for all three if possible.
+Model used (2026-12-11): Nano Banana 3 Edit in the fal Playground. Later additive edits use the Gamelabs API (see `../../tool_tests/gamelabs/`). Use the same model for all three if possible.
 
 Extraction and check:
 ```

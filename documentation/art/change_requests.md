@@ -2,16 +2,26 @@
 
 Format per `documentation/handoff/README.md`. Engineering answers in `documentation/decisions.md`.
 
+**Status (2026-12-15)**
+
+| CR | Subject | Status |
+|---|---|---|
+| CR-ART-01 | AI-assisted production | Waiting on director sign-off |
+| CR-ART-02 | Head line | Superseded by CR-ART-03 |
+| CR-ART-03 | Rig anchors from the approved base body | Filed; waiting on engineering's answer in `decisions.md` |
+
 ---
 
 ```
 CR-ART-01
 Area:      spec §1.3 (IP and originality), art production method
-Ask:       Approve AI-assisted production: image-edit models repaint our own rig guides
-           and our own painted base character; Claude registers and assembles the layers.
+Ask:       Approve AI-assisted production: image-edit models (fal, Gamelabs API) edit our own
+           painted base character one item at a time (master removal chain + additive edits on
+           the bare base) and paint item icons from our own paintings; Claude extracts,
+           clean-cuts, registers and checks the layers.
 Why:       It's the only way to produce the paper-doll set inside the current budget. It must be
            approved before any of it becomes final art.
-Proposal:  Allowed, with these rules: inputs are only our own guides and our own painted base
+Proposal:  Allowed, with these rules: inputs are only our own guides, paintings and painted base
            (never Battle Brothers or any other game's art, never its name in prompts); every
            source image and prompt is kept in documentation/art/; store disclosure of AI use
            is handled at release. Purely AI-generated images get weak copyright protection;

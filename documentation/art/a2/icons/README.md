@@ -11,7 +11,7 @@ worn layer as the design reference, so both show exactly the same item.
 ## Playground steps (one edit per item, square 1:1 output)
 
 Upload `refs/ref_<item>.png` (a crop of the original full painting, so the item is whole), paste the shared text below, then the item's line.
-Model of record for icons: **GPT 6 Luna** (fal Playground), as reported by the director. Use the same model for every icon so the set matches.
+Model of record for icons: **Gamelabs Studio API** (GPT 6 Luna was the earlier Playground plan). Use one model for the whole set so it matches.
 
 Shared text (paste first):
 ```
@@ -33,3 +33,11 @@ same colours as the reference. Send the 7 results back; art removes the backgrou
 fits each to 128 × 128 and runs an icon sheet check at real slot size.
 
 Icon names are provisional until design gives item ids (design handoff §10.3).
+
+## Result (2026-12-15): done, `wip`
+Generated through the Gamelabs API (7 credits, one try each; see `../../tool_tests/gamelabs/`),
+1024 × 1024 on green, from the refs and prompts above. Sources in `painted/`, final icons in
+`icons/` (made by `tools/make_icons.py`: background removal, despill, trim, fit with a 6 px
+margin). `icons_check.png` shows them at 128 px, at 64 px and in a mock stash grid.
+Note: the generations follow the references closely but are fresh paintings, so small
+details (rivet counts, strap layout) can differ from the worn layers. They read as the same items.

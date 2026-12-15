@@ -141,7 +141,11 @@ save(t4, hb & ~beard, "hair_short_01"); save(t4, beard, "beard_full_01")
 # 5. head / body from the bald figure
 head_m = head_zone & (t5[..., 3] > 0)
 save(t5, head_m, "head_01"); save(t5, (t5[..., 3] > 0) & ~head_m, "body_male_01")
-if t6 is not None: save(t6, head_zone & (t6[..., 3] > 0), "head_02")
+# optional t6 variant: T6_HEAD names its head layer (default head_02); T6_BODY also cuts a body
+# from it (a second body painted on t5 in the same pose; its head is cut the same way)
+if t6 is not None:
+    save(t6, head_zone & (t6[..., 3] > 0), os.environ.get("T6_HEAD", "head_02"))
+    if os.environ.get("T6_BODY"): save(t6, (t6[..., 3] > 0) & ~head_zone, os.environ["T6_BODY"])
 
 # tint mask from the painted armor: G = red cloth, B = ochre trim
 arm = np.asarray(Image.open(f"{OUT}/armor_body_castilian_breastplate_01.png").convert("RGBA")).astype(np.float32)

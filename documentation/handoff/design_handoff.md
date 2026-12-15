@@ -562,7 +562,7 @@ Put these in each item's `art` field. Design owns the item ids, names and number
 - **Enemy templates** use `"art": { "body": "body_male_01", "head_pool": …, "tint": … }` as in §6.4. Tint presets per faction (cloth colours) come from art's faction style sheets.
 - **No female combat bodies** (D-21). Non-combat female characters (events, settlements) need a separate art request when scoped.
 - **No text in images.** All item names and descriptions are localisable strings from design.
-- **Heads available for `head_pool`:** `head_01` (weathered older man) and `head_02` (younger, round face, scar). Both are bald; `hair_short_01` and `beard_full_01` go on either. More heads and the 3 skin tones follow once engineering answers Q-ART-01.
+- **Heads available for `head_pool`:** `head_01` (weathered older man), `head_02` (younger, round face, scar), `head_03` (middle-aged, broad face, broken nose) and `head_04` (younger, narrow face, darker skin). All are bald; `hair_short_01` and `beard_full_01` go on any. A second body, `body_male_02` (leaner, darker skin), takes all the same equipment; pair it with `head_04` until engineering answers Q-ART-01 on skin matching. More skin tones follow that answer.
 
 ### 10.5 Two art assets per equippable item (director, 2026-12-15)
 Every equippable item has **two separately painted assets**:

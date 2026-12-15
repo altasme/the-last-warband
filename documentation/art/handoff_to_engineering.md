@@ -21,7 +21,7 @@
 1. **A0 rig test passes visually** (director review, 2026-12-11). One painted base character was split into 9 layers that reassemble exactly and composite at zoom 0.75, 1.0 and 1.5, facing right and mirrored. See `a0/fixes/check_clean_cut.png` (current clean layers).
 2. **The anchors must move before the rig locks:** see **CR-ART-03** in `change_requests.md`. Please regenerate the rig template from it and answer in `decisions.md`.
 3. **The art method is AI-assisted,** pending director approval (**CR-ART-01**). Every body and item is painted onto the **same base body in the same pose**, and the layer is the difference. That's what guarantees every item fits every body.
-4. **Weapon layers include the gripping fist(s).** Skin matching needs an answer on the masks (**Q-ART-01**).
+4. **Weapon layers include the gripping fist(s).** Skin matching needs an answer on the masks (**Q-ART-01**). The second-body test shows the mismatch is real: on the darker `body_male_02` the fists and lighter heads read slightly pale at zoom 1.5.
 5. **Nothing is in `assets/` yet.** Use the layers in `documentation/art/a0/last_test/layers/` and `documentation/art/a2/castilian_arquebusier/layers/` for your composite test. They move to `assets/` under the same art ids once CR-ART-03 is accepted.
 6. **All layers are clean-cut** (§1.1), so they are safe for trimming, atlasing, bilinear filtering, mipmaps and ETC2/ASTC compression without halos.
 
@@ -34,6 +34,8 @@
 | `body_male_01` | `a0/last_test/layers/body_male_01.png` | wip | Painted base body, guard stance, warm-brown skin |
 | `head_01` | `…/head_01.png` | wip | Weathered man, bald (hair is a separate layer) |
 | `head_02` | `…/head_02.png` | wip | **Repainted 2026-12-15:** younger, round face, scar. Bald; works with the shared hair and beard |
+| `body_male_02` | `a0/variants/layers/body_male_02.png` | wip | **New 2026-12-15:** second body (leaner, darker skin), same pose and anchors. Every item fits with zero offsets (`a0/variants/check_variants.png`) |
+| `head_03`, `head_04` | `a0/variants/layers/` | wip | **New 2026-12-15:** head 3 (broad face, body 01 skin), head 4 (narrow face, body 02 skin) |
 | `hair_short_01` | `…/hair_short_01.png` | wip | |
 | `beard_full_01` | `…/beard_full_01.png` | wip | |
 | `armor_body_castilian_breastplate_01` | `…/armor_body_castilian_breastplate_01.png` | wip | + `_mask.png` (G = red cloth, B = ochre trim) |

@@ -4,6 +4,8 @@
 
 > **v1 changes (director decisions, authoritative; spec is now v2.1):** Q-ENG-01 is resolved as company morale only (spec 7.0a, D-08 and D-23). Q-ENG-02 is resolved as a male-only combat roster (D-21). Art filenames carry no version suffix (D-22). These supersede anything in v0.
 > **v1.1 (2026-12-11, art addendum added by Lead Art at the director's request; engineering's text is unchanged):** new **§10 Notes from Art**. It covers the approved art direction, what art needs in the DES-1b visual briefs, the proposed art ids for the DES-1 items, and the equipment rules that design data must respect. The DES-1b row in §5 points to it.
+>
+> **v1.2 (2026-12-15, art update by Lead Art; engineering's text is still unchanged):** §10 updated with what art has delivered since. The **Castilian Arquebusier** is done, as are **item icons for the whole Castilian kit**. Every equippable item now has **two art assets** (worn layer + icon, new §10.5). There are two heads for `head_pool`, and every art id in §10.3 now carries its status. **Art is still blocked on DES-1b** for the Tagalog, Bandit and Sigbin units.
 **Spec of record:** *THE LAST WAR BAND — Master GDD & Technical Build Spec v2* (repo: `documentation/spec/THE_LAST_WAR_BAND_spec_v2.md`). Section numbers below (§x) refer to it.
 
 > You're in a separate chat and may not see the repo. This document is written to stand alone. Paste it into your chat with the spec.
@@ -491,13 +493,19 @@ Blocking?: yes (which deliverable) / no
 
 ---
 
-## 10. Notes from Art (v1.1, added by Lead Art)
+## 10. Notes from Art (v1.1, updated v1.2 on 2026-12-15, by Lead Art)
 
 ### 10.1 Approved art direction (director, 2026-12-11)
 - **The style:** hand-painted 2D characters in the established modular paper-doll style of hex-tactics games. Compact proportions, large expressive heads, distinctive silhouettes, muted earthy colours and painterly textures. Every helmet, armor, weapon and shield is individually illustrated and visibly changes the character.
 - **Battle Brothers is a reference only:** nothing is copied, traced or used as input.
 - **The full guide** is `documentation/art/style_guide.md`.
-- **Already done:** the Castilian Rodelero kit (morion, peascod breastplate, rodela, sword) and a base male body, as a working concept.
+- **Already done (all `wip` until the director signs off CR-ART-01):**
+  - **Base:** the shared base male body, and two heads (`head_01`, `head_02`) with shared hair and beard.
+  - **Castilian Rodelero kit:** morion, peascod breastplate, rodela, espada.
+  - **Castilian Arquebusier kit:** buff coat, cabasset, arquebus.
+  - **Item icons:** for all 7 Castilian items.
+  - **Cross-checked:** every layer is clean-cut, and any of these items fits any warrior.
+  - **Review sheet:** `documentation/art/a0/fixes/check_clean_cut.png`.
 - **Every culture detail stays `PH` until your brief confirms it.**
 
 ### 10.2 What art needs in each DES-1b visual brief (1 page each)
@@ -515,22 +523,27 @@ Please cover each of these, with sources where possible (or mark them `[VERIFY]`
 ### 10.3 Proposed art ids for the DES-1 items
 Put these in each item's `art` field. Design owns the item ids, names and numbers. Art owns these ids. If you rename an item, its art id stays the same.
 
-| DES-1 slot | Proposed art id | Icon id |
-|---|---|---|
-| 1H blade | `weapon_espada_01` (Castilian), `weapon_bolo_01` (local) | `icon_item_<item>` |
-| 1H blunt | `weapon_club_01` | |
-| 1H spear | `weapon_sibat_01` | |
-| 2H heavy blade (kampilan) | `weapon_kampilan_01` | |
-| Reach polearm or pike | `weapon_pike_01` | |
-| Bow | `weapon_bow_01` (PH until the Tagalog archer is verified) | |
-| Throwing spear | `weapon_throwing_spear_01`; projectile `proj_throwing_spear_01` | |
-| Arquebus | `weapon_arquebus_01` (in progress) | |
-| Light body armor | `armor_body_tagalog_padded_01` (PH) | |
-| Heavy metal body armor | `armor_body_castilian_breastplate_01` (done, wip) | |
-| Light head | `helmet_tagalog_putong_01` (head cloth, PH) | |
-| Metal head | `helmet_castilian_morion_01` (done, wip) | |
-| Small buckler | `shield_castilian_rodela_01` (done, wip) | |
-| Large shield | `shield_tagalog_kalasag_01` (shape PH) | |
+| DES-1 slot | Proposed art id (worn layer) | Icon (provisional name) | Status |
+|---|---|---|---|
+| 1H blade | `weapon_espada_01` (Castilian) | `icon_item_espada` | **Done** (wip) |
+| 1H blade (local) | `weapon_bolo_01` | | Waiting on the Tagalog brief |
+| 1H blunt | `weapon_club_01` | | Waiting on the Bandit brief |
+| 1H spear | `weapon_sibat_01` | | Waiting on the Tagalog brief |
+| 2H heavy blade (kampilan) | `weapon_kampilan_01` | | Not started |
+| Reach polearm or pike | `weapon_pike_01` | | Not started |
+| Bow | `weapon_bow_01` (PH until the Tagalog archer is verified) | | Waiting on the Tagalog brief |
+| Throwing spear | `weapon_throwing_spear_01`; projectile `proj_throwing_spear_01` | | Not started |
+| Arquebus (2H) | `weapon_arquebus_01` | `icon_item_arquebus` | **Done** (wip) |
+| Light body armor | `armor_body_tagalog_padded_01` (PH) | | Waiting on the Tagalog brief |
+| Medium body armor (leather) | `armor_body_castilian_buffcoat_01` | `icon_item_buffcoat` | **Done** (wip). New: a slot for it is design's call |
+| Heavy metal body armor | `armor_body_castilian_breastplate_01` | `icon_item_breastplate` | **Done** (wip) |
+| Light head | `helmet_tagalog_putong_01` (head cloth, PH) | | Waiting on the Tagalog brief |
+| Metal head | `helmet_castilian_morion_01` | `icon_item_morion` | **Done** (wip) |
+| Metal head (alternative) | `helmet_castilian_cabasset_01` | `icon_item_cabasset` | **Done** (wip). New: a slot for it is design's call |
+| Small buckler | `shield_castilian_rodela_01` | `icon_item_rodela` | **Done** (wip) |
+| Large shield | `shield_tagalog_kalasag_01` (shape PH) | | Waiting on the Tagalog brief |
+
+**Icons:** the icon files are named after the item for now. When you set item ids, art renames each icon to `icon_item_<your item id>`. Just tell art the mapping, or list the icon in the item's data.
 
 ### 10.4 Equipment rules design data must respect
 - **Every combat human shares one base body and pose.** Any armor, helmet, weapon or shield fits any warrior, so loot, shops and recruits never need art per combination. Changing a warrior's gear just swaps that slot's art id.
@@ -540,5 +553,16 @@ Put these in each item's `art` field. Design owns the item ids, names and number
 - **Enemy templates** use `"art": { "body": "body_male_01", "head_pool": …, "tint": … }` as in §6.4. Tint presets per faction (cloth colours) come from art's faction style sheets.
 - **No female combat bodies** (D-21). Non-combat female characters (events, settlements) need a separate art request when scoped.
 - **No text in images.** All item names and descriptions are localisable strings from design.
+- **Heads available for `head_pool`:** `head_01` (weathered older man) and `head_02` (younger, round face, scar). Both are bald; `hair_short_01` and `beard_full_01` go on either. More heads and the 3 skin tones follow once engineering answers Q-ART-01.
+
+### 10.5 Two art assets per equippable item (director, 2026-12-15)
+Every equippable item has **two separately painted assets**:
+1. **The worn layer** (the art id in §10.3), which is how it looks on the character in battle, on the character sheet and on the roster.
+2. **The item icon** (`icon_item_<item id>`, 128 × 128), which is how it looks in the inventory, stash, shop, loot, tooltips and equipment slots.
+
+**What this means for design:**
+- **Plan art for both.** When you add an equippable item to the data, art makes both assets. An item without both isn't art-complete.
+- **Variants:** an item that only changes numbers (e.g. a "fine" version) can reuse both assets. One that should look different needs both new.
+- **Icons never show the character.** They show the item alone, so condition, rarity and stats come from the UI (frame colour, text), not the painting.
 
 — Lead Engineering

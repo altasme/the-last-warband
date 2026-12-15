@@ -22,4 +22,5 @@ for spec in sys.argv[2:]:
     W = min(256, (im.width + 16 + 15) // 16 * 16); H = min(384, hpx + 24 + 8)
     can = Image.new("RGBA", (W, H))
     can.alpha_composite(im, ((W - im.width) // 2, H - 24 - im.height + 4))   # base slightly below pivot
-    can.save(f"{OUT}/{name}.png"); print(name, can.size, "pivot", (W // 2, H - 24))
+    if im.width > W - 8: sys.exit(f"{name}: {im.width} px wide does not fit the 256 px limit; lower its height")
+    can.save(f"{OUT}/{name}.png"); print(name, can.size, "pivot", (W // 2, H - 24), "object", im.size)

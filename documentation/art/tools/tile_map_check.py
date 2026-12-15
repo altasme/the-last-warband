@@ -1,7 +1,7 @@
 """Battle-map review sheet for painted hex tiles: an 11x7 flat-top hex map with mixed terrain,
 random tile variants, raised hexes with skirts, and paper-doll figures on hex centres.
 usage: [OBST="obstacle.png@col,row;..."] python tile_map_check.py <tiles_dir> "<layer.png,layer.png,...>" (up to 4 figures) <out.png>"""
-import sys, random
+import os, sys, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 T, F, OUT = sys.argv[1], sys.argv[2:-1], sys.argv[-1]
@@ -18,6 +18,14 @@ def terrain(c, r):
     if (c-8)**2 + (r-1.5)**2 < 5: return "forest"
     if (c-1.5)**2 + (r-5)**2 < 3: return "forest"
     return "grassland"
+if os.environ.get("BIOME") == "v2":      # cogon field, rocky hill with rock skirts, forest edge
+    def terrain(c, r):
+        if (c-8)**2 + (r-1.5)**2 < 6: return "rocky"
+        if c <= 1 or (c == 2 and r > 3): return "forest"
+        if abs(r - 3 - (c-5)*0.25) < 0.8: return "mud"
+        if (c-4)**2 + (r-5)**2 < 5 or (c-10)**2 + (r-5)**2 < 4: return "cogon"
+        return "grassland"
+SKIRT = {"rocky": "rock"}
 def height(c, r):
     if (c-8)**2 + (r-1.5)**2 < 2.5: return 2
     if (c-8)**2 + (r-1.5)**2 < 6: return 1
@@ -34,7 +42,7 @@ centres = {}
 for y, c, r, x in sorted(cells):
     t = terrain(c, r); h = height(c, r); y0 = y - 24*h
     tile = Image.open(f"{T}/tile_{t}_{rnd.randint(1,4):02d}.png").convert("RGBA")
-    sk = np.asarray(Image.open(f"{T}/skirt_{t}_01.png").convert("RGBA"))
+    sk = np.asarray(Image.open(f"{T}/skirt_{SKIRT.get(t, t) if os.environ.get('BIOME') == 'v2' else t}_01.png").convert("RGBA"))
     if h:
         side = np.zeros((120+24*h, 176, 4), np.uint8)
         for xx in range(8, 169):
@@ -48,6 +56,11 @@ for y, c, r, x in sorted(cells):
     canvas.alpha_composite(top,(x,y0))
     ImageDraw.Draw(canvas).polygon([(x+px,y0+py) for px,py in hexpoly], outline=(0,0,0,40))
     centres[(c,r)] = (x+88, y0+60)
+# ground decals (env DECALS="png@c,r;..."): flat, centred on the hex, under all sprites
+for item in filter(None, os.environ.get("DECALS", "").split(";")):
+    p, cr = item.split("@"); c, r = map(int, cr.split(","))
+    dimg = Image.open(p).convert("RGBA"); cx, cy = centres[(c, r)]
+    canvas.alpha_composite(dimg, (cx - dimg.width // 2, cy - dimg.height // 2))
 # figures (pivot (96,232)) and obstacles (pivot (w/2, h-24), env OBST="png@c,r;...") on hex centres,
 # drawn back to front
 import os
@@ -74,7 +87,7 @@ for c, r, im, (px, py), shadow in sorted(sprites, key=lambda t: centres[(t[0], t
 d = ImageDraw.Draw(canvas)
 try: fnt = ImageFont.truetype("DejaVuSans-Bold.ttf", 26); f2 = ImageFont.truetype("DejaVuSans.ttf", 16)
 except Exception: fnt = f2 = None
-d.text((24,16),"Painted hex tiles: grassland, mud, forest floor (4 variants each), skirts at heights 1-2", fill=(235,225,200), font=fnt)
+d.text((24,16),os.environ.get("TITLE","Painted hex tiles: grassland, mud, forest floor (4 variants each), skirts at heights 1-2"), fill=(235,225,200), font=fnt)
 d.text((24,52),"Random variants per hex, zoom 1.0. Figures use pivot (96,232) on the hex centre. Shadow ellipses and hex outlines are engine stand-ins.", fill=(170,165,150), font=f2)
 canvas.save(OUT)
 small = canvas.resize((int(W*0.75), int(H*0.75)), Image.LANCZOS); small.save(OUT.replace(".png","_z075.png"))

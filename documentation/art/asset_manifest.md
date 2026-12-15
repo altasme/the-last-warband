@@ -21,6 +21,14 @@ Status: `blocked` = waiting on a design brief (named in the notes column; brief 
 | skirt_grassland_01, skirt_mud_01, skirt_forest_01 | skirt | combat | A3 | wip | Generic soil face + terrain lip (a3/tiles) |
 | obstacle_boulder_01 | obstacle | combat | A3 | wip | 112 × 132, pivot (56,108) (a3/obstacles) |
 | obstacle_bush_01 | obstacle | combat | A3 | wip | 128 × 142, pivot (64,118) (a3/obstacles) |
+| obstacle_rocks_01 | obstacle | combat | A3 | wip | 96 × 100, pivot (48,76) (a3/obstacles) |
+| obstacle_tree_01 | obstacle | combat | A3 | wip | 240 × 332, pivot (120,308) (a3/obstacles) |
+| obstacle_log_01 | obstacle | combat | A3 | wip | 144 × 112, pivot (72,88) (a3/obstacles) |
+| tile_cogon_01..04, skirt_cogon_01 | tile/skirt | combat | A3 | wip | Tall cogon grass (a3/tiles) |
+| tile_rocky_01..04, skirt_rocky_01 | tile/skirt | combat | A3 | wip | Stone slabs and gravel (a3/tiles) |
+| skirt_rock_01 | skirt | combat | A3 | wip | Cliff face for rocky hills (a3/tiles) |
+| decal_blood_01 | decal | combat | A3 | wip | 128 × 64 (a3/decals); blood_02..03 and blood_pool_01 todo |
+| decal_scorch_01 | decal | combat | A3 | wip | 128 × 64 (a3/decals) |
 | hair_short_01 | hair | | A0 | wip | |
 | beard_full_01 | beard | | A0 | wip | |
 | armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B). Pending Castilian check (brief §6) |

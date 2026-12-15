@@ -559,7 +559,7 @@ Put these in each item's `art` field. Design owns the item ids, names and number
 - **Identity layers stay with the warrior:** body (and skin tone), head, hair and beard. Equipment layers come from items. Design doesn't need to specify a warrior's look beyond a `head_pool` or background hint, as in §6.4.
 - **Helmets** can hide hair (`hides_hair`) or the beard (`hides_beard`). That's art data, not design data.
 - **`hands: 2` weapons** occupy both fists, and the off-hand slot must be empty. Bows and arquebuses are drawn in a held, ready pose.
-- **Painted hex tiles (early A3 test):** `tile_grassland_*`, `tile_mud_*`, `tile_forest_*` (4 variants each) and their skirts, in `documentation/art/a3/tiles/`. Design's terrain list for the A3 biome kit (e.g. cogon grass, lowland forest) decides the final set.
+- **Painted hex tiles (early A3 test):** `tile_grassland_*`, `tile_mud_*`, `tile_forest_*`, `tile_cogon_*`, `tile_rocky_*` (4 variants each) and their skirts, in `documentation/art/a3/tiles/`, plus 5 obstacles (boulder, bush, rocks, tree, log) and 2 decals (blood, scorch) in `a3/`. Design's terrain list for the A3 biome kit (e.g. cogon grass, lowland forest) decides the final set.
 - **Enemy templates** use `"art": { "body": "body_male_01", "head_pool": …, "tint": … }` as in §6.4. Tint presets per faction (cloth colours) come from art's faction style sheets.
 - **No female combat bodies** (D-21). Non-combat female characters (events, settlements) need a separate art request when scoped.
 - **No text in images.** All item names and descriptions are localisable strings from design.

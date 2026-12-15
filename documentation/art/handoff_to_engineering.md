@@ -37,7 +37,9 @@
 | `body_male_02` | `a0/variants/layers/body_male_02.png` | wip | **New 2026-12-15:** second body (leaner, darker skin), same pose and anchors. Every item fits with zero offsets (`a0/variants/check_variants.png`) |
 | `hair_cropped_01`, `beard_moustache_01`, `beard_short_01` | `a0/variants/layers/` | wip | **New 2026-12-15:** more hair and beards; same layer slots as `hair_short_01` / `beard_full_01` |
 | `tile_{grassland,mud,forest}_01..04`, `skirt_{grassland,mud,forest}_01` | `a3/tiles/tiles/` | wip | **New 2026-12-15, early A3 test:** painted tiles (176 × 120, full bleed) and skirts (176 × 32) per §6. Use them instead of the A0 code tile. Review: `a3/tiles/check_tiles_map.png` |
-| `obstacle_boulder_01`, `obstacle_bush_01` | `a3/obstacles/sprites/` | wip | **New 2026-12-15, early A3 test:** upright pivot (w/2, h − 24) per §6.3. Review: `a3/check_battlemap.png` |
+| `obstacle_{boulder,bush,rocks,tree,log}_01` | `a3/obstacles/sprites/` | wip | **New 2026-12-15, early A3 test:** upright pivot (w/2, h − 24) per §6.3. Review: `a3/check_battlemap_v2.png` |
+| `tile_{cogon,rocky}_01..04`, `skirt_{cogon,rocky,rock}_01` | `a3/tiles/tiles/` | wip | **New 2026-12-15:** more terrains; `skirt_rock_01` is a cliff face for rocky hills (terrain → skirt mapping is your call) |
+| `decal_blood_01`, `decal_scorch_01` | `a3/decals/sprites/` | wip | **New 2026-12-15:** 128 × 64, pivot centre, flat on the ground (§4.2) |
 | `head_03`, `head_04` | `a0/variants/layers/` | wip | **New 2026-12-15:** head 3 (broad face, body 01 skin), head 4 (narrow face, body 02 skin) |
 | `hair_short_01` | `…/hair_short_01.png` | wip | |
 | `beard_full_01` | `…/beard_full_01.png` | wip | |

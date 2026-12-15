@@ -3,7 +3,8 @@ usage: python make_tiles.py <out_dir> <terrain>=<texture.png> ...
 - makes the texture wrap seamlessly (half-shift cross-fade), so any crop tiles with any other
 - squashes it to the hex's view (104/160), at a scale where grass/leaf detail suits the 192x256 figures
 - cuts 4 variants per terrain: tile_<terrain>_01..04 (176x120, full bleed; the engine clips the hex)
-- builds skirt_<terrain>_01 (176x32): darker soil side with a lip of the terrain on top"""
+- builds skirt_<terrain>_01 (176x32): darker soil side with a lip of the terrain on top
+A spec "skirt:<name>=<side texture>" builds only skirt_<name>_01 from a side-on cliff/rock texture."""
 import os, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -27,6 +28,11 @@ def to_im(a): return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 for spec in sys.argv[2:]:
     name, path = spec.split("=", 1)
+    if name.startswith("skirt:"):          # side-on texture -> skirt only, no desaturation or lip
+        name = name[6:]; src = seamless(np.asarray(Image.open(path).convert("RGB")).astype(np.float32))
+        H_, W_ = src.shape[:2]; side = np.asarray(to_im(src[:int(W_ * 32 / TW)]).resize((TW, 32), Image.LANCZOS)).astype(np.float32)
+        side *= np.linspace(0.95, 0.6, 32)[:, None, None]
+        to_im(side).convert("RGBA").save(f"{OUT}/skirt_{name}_01.png"); print(name, "skirt ok"); continue
     src = np.asarray(Image.open(path).convert("RGB")).astype(np.float32)
     src = seamless(src); H, W = src.shape[:2]
     cw = int(TW * SCALE)

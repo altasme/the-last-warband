@@ -4,6 +4,9 @@
 **Replies to:** `documentation/handoff/art_handoff.md` v1 (ENG-05…ENG-13)
 **Branch:** `claude/vigilant-faraday-o5b229` (art writes only to `documentation/art/` until A0 is signed off; then to `assets/`)
 
+> **What changed in v1.2 (2026-12-15, later)**
+> - **Design brief templates sent** (DES-1b: Tagalog, Bandits, Sigbin, Castilian check). New **§7** lists what their answers may change on engineering's side: Sigbin rig parts, new art ids, helmet flags, tint presets and possible repaints of delivered Castilian items.
+>
 > **What changed in v1.1 (2026-12-15)**
 > - **Every Castilian layer has been re-cut clean** (§1.1): one solid piece each, opaque inside, a thin soft edge, no specks, pinholes or green fringe. Replace any copies you pulled before 2026-12-15.
 > - **Fixed:** the notch in the `weapon_espada_01` blade, and hair/skin under both helmet brims. **`head_02` repainted** as a clearly different face.
@@ -140,8 +143,26 @@ Every equippable item ships as **two assets**: its worn layer (above) and an **i
 | A2 Castilian Arquebusier | Delivered (3 items on the base body), clean-cut |
 | A2 Castilian item icons | Delivered (7) |
 | A2 Rodelero | Done as part of A0; clean-cut and fixed 2026-12-15 |
-| A2 Tagalog Spearman, Bandit Thug | Waiting on design's DES-1b visual briefs |
-| A2 Sigbin | Waiting on the DES-1b brief; needs its own creature base |
+| A2 Tagalog Spearman, Bandit Thug | Waiting on design's DES-1b visual briefs (templates sent, §7) |
+| A2 Sigbin | Waiting on the DES-1b brief (template sent, §7); needs its own creature base |
+| Castilian kit sign-off | Waiting on design's Castilian check (§7); may trigger repaints under the same art ids |
 | A1, A3–A5 | Not started |
+
+## 7. Design's visual briefs (DES-1b) and what they may change for you
+
+Art sent design four fill-in templates in `documentation/art/briefs/` (also linked from the design handoff §10.2). Design fills them in; art paints from them. Engineering doesn't need to read them, but these answers can land on your side:
+
+| Brief | Template | What its answers can change for engineering |
+|---|---|---|
+| Tagalog polity | `DES-1b_tagalog_visual_brief_TEMPLATE.md` | **New art ids** for the Tagalog Spearman kit: `weapon_sibat_01`, `weapon_bolo_01`, `shield_tagalog_kalasag_01`, `armor_body_tagalog_padded_01`, `helmet_tagalog_putong_01`, plus icons. **`hides_hair`** on the head cloth (the brief asks whether it covers the hair). A **large shield**: its size may need a check against the shield anchor (146, 125) once painted. A Tagalog **tint preset**. |
+| Bandits | `DES-1b_bandit_visual_brief_TEMPLATE.md` | **New art ids** (proposed): `weapon_club_01`, `armor_body_bandit_rags_01`, `helmet_bandit_rag_01`, plus icons, and `hides_hair` on the head cover. A **bandit tint preset**. Later: bandit camp, banner and party token (A4). |
+| Sigbin | `DES-1b_sigbin_visual_brief_TEMPLATE.md` | The **creature rig** (handoff §5). Default parts are `body`, `head`, `jaw`, `tail`, `legs_front`, `legs_back`; the brief invites design to **add or drop parts** (e.g. separate ears, no tail). It also asks whether the standard **death topple** suits it, and how "walks backwards" should look (this may affect the rig's facing and pivot). Any change arrives as a CR before art paints. |
+| Castilian check | `DES-1b_castilian_visual_brief_TEMPLATE.md` | A verdict on the **7 delivered Castilian items**. A "change" or "wrong" means a **repaint under the same art id and file name**: no data change, just replace the PNG. Also the Castilian **tint preset** colours, and later `weapon_pike_01` and officer gear. |
+
+**Rules art keeps while doing this:**
+- **Art ids never change** because a brief renames an item. Only the PNG content changes.
+- **The rig changes only through a CR** (as CR-ART-03 did). Nothing in a brief moves an anchor by itself.
+- **Every new item ships as worn layer + icon,** both clean-cut (§1.1, §1.2).
+- **Blank answers stay `PH`.** Art may still deliver a placeholder layer so you're never blocked, marked `PH` in `asset_manifest.md`.
 
 — Lead Art

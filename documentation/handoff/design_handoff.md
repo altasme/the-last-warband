@@ -520,7 +520,7 @@ Please cover each of these, with sources where possible (or mark them `[VERIFY]`
 
 **Order of need:** Tagalog polity, then Bandits, then Sigbin, then a Castilian check of the existing kit.
 
-**Fill-in templates** (added 2026-12-15) in `documentation/art/briefs/`: `DES-1b_tagalog_visual_brief_TEMPLATE.md`, `DES-1b_bandit_visual_brief_TEMPLATE.md` and `DES-1b_sigbin_visual_brief_TEMPLATE.md`. Each lists what its answers unlock and has an item (or body) sheet for every art id it covers.
+**Fill-in templates** (added 2026-12-15) in `documentation/art/briefs/`: `DES-1b_tagalog_visual_brief_TEMPLATE.md`, `DES-1b_bandit_visual_brief_TEMPLATE.md`, `DES-1b_sigbin_visual_brief_TEMPLATE.md` and `DES-1b_castilian_visual_brief_TEMPLATE.md` (mainly a check of the 7 Castilian items art has already painted). Each lists what its answers unlock and has an item (or body) sheet for every art id it covers.
 
 ### 10.3 Proposed art ids for the DES-1 items
 Put these in each item's `art` field. Design owns the item ids, names and numbers. Art owns these ids. If you rename an item, its art id stays the same.

@@ -5,6 +5,8 @@
 > **v1 changes (director decisions, authoritative; spec is now v2.1):** Q-ENG-01 is resolved as company morale only (spec 7.0a, D-08 and D-23). Q-ENG-02 is resolved as a male-only combat roster (D-21). Art filenames carry no version suffix (D-22). These supersede anything in v0.
 > **v1.1 (2026-12-11, art addendum added by Lead Art at the director's request; engineering's text is unchanged):** new **§10 Notes from Art**. It covers the approved art direction, what art needs in the DES-1b visual briefs, the proposed art ids for the DES-1 items, and the equipment rules that design data must respect. The DES-1b row in §5 points to it.
 >
+> **v1.3 (2026-12-15, art update by Lead Art; engineering's text is still unchanged):** §10.3 now matches art's asset manifest. Each art id shows which **brief section** it waits on. Icon names are given for the blocked items, and the bandit clothing and head cover ids are added. The 7 Castilian items are marked **pending your Castilian check**. New §10.6 covers the colour presets and the Sigbin parts. Art's live status is `documentation/art/asset_manifest.md`.
+>
 > **v1.2 (2026-12-15, art update by Lead Art; engineering's text is still unchanged):** §10 updated with what art has delivered since. The **Castilian Arquebusier** is done, as are **item icons for the whole Castilian kit**. Every equippable item now has **two art assets** (worn layer + icon, new §10.5). There are two heads for `head_pool`, and every art id in §10.3 now carries its status. **Art is still blocked on DES-1b** for the Tagalog, Bandit and Sigbin units.
 **Spec of record:** *THE LAST WAR BAND — Master GDD & Technical Build Spec v2* (repo: `documentation/spec/THE_LAST_WAR_BAND_spec_v2.md`). Section numbers below (§x) refer to it.
 
@@ -527,23 +529,28 @@ Put these in each item's `art` field. Design owns the item ids, names and number
 
 | DES-1 slot | Proposed art id (worn layer) | Icon (provisional name) | Status |
 |---|---|---|---|
-| 1H blade | `weapon_espada_01` (Castilian) | `icon_item_espada` | **Done** (wip) |
-| 1H blade (local) | `weapon_bolo_01` | | Waiting on the Tagalog brief |
-| 1H blunt | `weapon_club_01` | | Waiting on the Bandit brief |
-| 1H spear | `weapon_sibat_01` | | Waiting on the Tagalog brief |
+| 1H blade | `weapon_espada_01` (Castilian) | `icon_item_espada` | **Done** (wip); pending your Castilian check §6 |
+| 1H blade (local) | `weapon_bolo_01` | `icon_item_bolo` | Blocked: Tagalog brief §7.2 |
+| 1H blunt | `weapon_club_01` | `icon_item_club` | Blocked: Bandit brief §6.1 |
+| 1H spear | `weapon_sibat_01` | `icon_item_sibat` | Blocked: Tagalog brief §7.1 |
 | 2H heavy blade (kampilan) | `weapon_kampilan_01` | | Not started |
-| Reach polearm or pike | `weapon_pike_01` | | Not started |
-| Bow | `weapon_bow_01` (PH until the Tagalog archer is verified) | | Waiting on the Tagalog brief |
+| Reach polearm or pike | `weapon_pike_01` | `icon_item_pike` | Blocked: Castilian brief §7.1 (A1+) |
+| Bow | `weapon_bow_01` (PH until the Tagalog archer is verified) | | Waiting on the Tagalog brief §7.6 |
 | Throwing spear | `weapon_throwing_spear_01`; projectile `proj_throwing_spear_01` | | Not started |
-| Arquebus (2H) | `weapon_arquebus_01` | `icon_item_arquebus` | **Done** (wip) |
-| Light body armor | `armor_body_tagalog_padded_01` (PH) | | Waiting on the Tagalog brief |
-| Medium body armor (leather) | `armor_body_castilian_buffcoat_01` | `icon_item_buffcoat` | **Done** (wip). New: a slot for it is design's call |
-| Heavy metal body armor | `armor_body_castilian_breastplate_01` | `icon_item_breastplate` | **Done** (wip) |
-| Light head | `helmet_tagalog_putong_01` (head cloth, PH) | | Waiting on the Tagalog brief |
-| Metal head | `helmet_castilian_morion_01` | `icon_item_morion` | **Done** (wip) |
-| Metal head (alternative) | `helmet_castilian_cabasset_01` | `icon_item_cabasset` | **Done** (wip). New: a slot for it is design's call |
-| Small buckler | `shield_castilian_rodela_01` | `icon_item_rodela` | **Done** (wip) |
-| Large shield | `shield_tagalog_kalasag_01` (shape PH) | | Waiting on the Tagalog brief |
+| Arquebus (2H) | `weapon_arquebus_01` | `icon_item_arquebus` | **Done** (wip); pending your Castilian check §6 |
+| Light body armor | `armor_body_tagalog_padded_01` (PH) | `icon_item_padded` | Blocked: Tagalog brief §7.4 |
+| Light body armor (bandit) | `armor_body_bandit_rags_01` (proposed) | `icon_item_rags` | Blocked: Bandit brief §6.2 |
+| Medium body armor (leather) | `armor_body_castilian_buffcoat_01` | `icon_item_buffcoat` | **Done** (wip); pending your Castilian check §6. A slot for it is design's call |
+| Heavy metal body armor | `armor_body_castilian_breastplate_01` | `icon_item_breastplate` | **Done** (wip); pending your Castilian check §6 |
+| Light head | `helmet_tagalog_putong_01` (head cloth, PH) | `icon_item_putong` | Blocked: Tagalog brief §7.5 |
+| Light head (bandit) | `helmet_bandit_rag_01` (proposed) | `icon_item_rag` | Blocked: Bandit brief §6.3 |
+| Metal head | `helmet_castilian_morion_01` | `icon_item_morion` | **Done** (wip); pending your Castilian check §6 |
+| Metal head (alternative) | `helmet_castilian_cabasset_01` | `icon_item_cabasset` | **Done** (wip); pending your Castilian check §6. A slot for it is design's call |
+| Small buckler | `shield_castilian_rodela_01` | `icon_item_rodela` | **Done** (wip); pending your Castilian check §6 |
+| Large shield | `shield_tagalog_kalasag_01` (shape PH) | `icon_item_kalasag` | Blocked: Tagalog brief §7.3 |
+
+**"Blocked"** means art can't paint it until that brief section comes back. If you need data to point at something sooner, art can deliver a `PH` placeholder under the same id.
+**"Pending your Castilian check"** means it's painted. If your check marks it "change" or "wrong", art repaints it **under the same id**, so your data doesn't change.
 
 **Icons:** the icon files are named after the item for now. When you set item ids, art renames each icon to `icon_item_<your item id>`. Just tell art the mapping, or list the icon in the item's data.
 
@@ -566,5 +573,10 @@ Every equippable item has **two separately painted assets**:
 - **Plan art for both.** When you add an equippable item to the data, art makes both assets. An item without both isn't art-complete.
 - **Variants:** an item that only changes numbers (e.g. a "fine" version) can reuse both assets. One that should look different needs both new.
 - **Icons never show the character.** They show the item alone, so condition, rarity and stats come from the UI (frame colour, text), not the painting.
+
+### 10.6 Colour presets, the Sigbin, and where to see status
+- **Colour presets** (the engine recolours cloth per group, ENG-13): Castilian is `todo` (current art is red and ochre; confirm or change it in the Castilian brief §3). Tagalog and Bandit are blocked on their briefs' §3. Enemy templates name the preset in their `art.tint` field (§6.4).
+- **The Sigbin** is made of six art pieces (`creature_sigbin_body_01`, `_head_01`, `_jaw_01`, `_tail_01`, `_legs_front_01`, `_legs_back_01`) plus a rig file, all blocked on the Sigbin brief. If your brief needs different parts (e.g. no tail), art raises it with engineering before painting.
+- **Live status** of every art id, preset and brief: `documentation/art/asset_manifest.md`. It's updated each time art delivers or a brief comes back.
 
 — Lead Engineering

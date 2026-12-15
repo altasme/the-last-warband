@@ -1,4 +1,4 @@
-# A0 variants: second body and more heads (2026-12-15)
+# A0 variants: second body, more heads, hair and beards (2026-12-15)
 
 Proves A0 open issue #5: equipment made on one body fits a **different** body.
 Both images are Gamelabs API edits of the bare base `../last_test/painted_chain/t5_bald.png`
@@ -23,3 +23,18 @@ whether the engine recolours them or art paints skin-tone versions.
 Prompts (shared LOCK text from the style guide, then):
 - v1: "Repaint this same bald, clean-shaven man as a different man: a slightly leaner, wiry build and darker brown skin, with a different face (younger, narrow face, high cheekbones). Keep exactly the same pose, position, size, head position, arm and leg positions, closed fists, plain dark loincloth and bare feet. Same lighting and same painting style. Keep the plain flat green background. No shadow, no text."
 - v2: "Replace his face with a different man: middle-aged, broad face, heavy brow, broken nose, deep-set eyes, still bald and clean-shaven, same skin tone. Change nothing else: same pose, same position, same size, same body, same lighting and same painting. Keep the plain flat green background. No shadow, no text."
+
+## Hair and beards (2026-12-15, 3 credits)
+
+Painted onto the bare base `t5_bald` one at a time, cut with `tools/extract_additive.py`
+(hair as `helmet` kind = head area, largest piece; beards as `any`) and clean-cut
+(`finalize_layers.py` also strips skin tones from `hair_`/`beard_` layers).
+
+| Layer | Source | Notes |
+|---|---|---|
+| `hair_cropped_01` | `painted/v_hair_cropped.png` | Very short, receding. Hidden by every helmet with `hides_hair` |
+| `beard_moustache_01` | `painted/v_beard_moustache.png` | Thick drooping moustache only |
+| `beard_short_01` | `painted/v_beard_short.png` | Short trimmed beard with moustache |
+
+Checked on head 1 and head 3, and on the figures in `../../a3/tiles/check_tiles_map.png`.
+Culture-neutral on purpose: long or tied styles wait for the Tagalog brief.

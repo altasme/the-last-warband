@@ -35,6 +35,8 @@
 | `head_01` | `…/head_01.png` | wip | Weathered man, bald (hair is a separate layer) |
 | `head_02` | `…/head_02.png` | wip | **Repainted 2026-12-15:** younger, round face, scar. Bald; works with the shared hair and beard |
 | `body_male_02` | `a0/variants/layers/body_male_02.png` | wip | **New 2026-12-15:** second body (leaner, darker skin), same pose and anchors. Every item fits with zero offsets (`a0/variants/check_variants.png`) |
+| `hair_cropped_01`, `beard_moustache_01`, `beard_short_01` | `a0/variants/layers/` | wip | **New 2026-12-15:** more hair and beards; same layer slots as `hair_short_01` / `beard_full_01` |
+| `tile_{grassland,mud,forest}_01..04`, `skirt_{grassland,mud,forest}_01` | `a3/tiles/tiles/` | wip | **New 2026-12-15, early A3 test:** painted tiles (176 × 120, full bleed) and skirts (176 × 32) per §6. Use them instead of the A0 code tile. Review: `a3/tiles/check_tiles_map.png` |
 | `head_03`, `head_04` | `a0/variants/layers/` | wip | **New 2026-12-15:** head 3 (broad face, body 01 skin), head 4 (narrow face, body 02 skin) |
 | `hair_short_01` | `…/hair_short_01.png` | wip | |
 | `beard_full_01` | `…/beard_full_01.png` | wip | |

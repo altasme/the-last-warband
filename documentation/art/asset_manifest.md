@@ -12,6 +12,13 @@ Status: `blocked` = waiting on a design brief (named in the notes column; brief 
 | body_male_02 | body | all combat humans | A0 | wip | Leaner, darker skin, same pose; all items fit (a0/variants) |
 | head_03 | head | | A0 | wip | Broad face, broken nose; body 01 skin (a0/variants) |
 | head_04 | head | | A0 | wip | Narrow face; body 02 skin (a0/variants) |
+| hair_cropped_01 | hair | | A0 | wip | Very short, receding (a0/variants) |
+| beard_moustache_01 | beard | | A0 | wip | Moustache only (a0/variants) |
+| beard_short_01 | beard | | A0 | wip | Short trimmed beard (a0/variants) |
+| tile_grassland_01..04 | tile | combat | A3 | wip | Painted, early test (a3/tiles); replaces the code placeholder |
+| tile_mud_01..04 | tile | combat | A3 | wip | Painted, early test (a3/tiles) |
+| tile_forest_01..04 | tile | combat | A3 | wip | Painted forest floor, early test (a3/tiles) |
+| skirt_grassland_01, skirt_mud_01, skirt_forest_01 | skirt | combat | A3 | wip | Generic soil face + terrain lip (a3/tiles) |
 | hair_short_01 | hair | | A0 | wip | |
 | beard_full_01 | beard | | A0 | wip | |
 | armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B). Pending Castilian check (brief §6) |

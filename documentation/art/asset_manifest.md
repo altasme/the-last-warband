@@ -1,8 +1,8 @@
 # Asset manifest
 
-Every equippable item has two rows: its worn layer and its `icon_item_*`.
+Every equippable item has two rows: its worn layer and its `icon_item_*`. Culture details stay `PH` until design's DES-1b brief for that group confirms them.
 
-Status: `todo` = not made yet; `wip` = delivered for testing, may be repainted under the same id; `final` = signed off. Files live in `documentation/art/…` until A0 sign-off, then in `assets/` under the same art id.
+Status: `blocked` = waiting on a design brief (see the brief column below and the table at the end); `todo` = not made yet; `wip` = delivered for testing, may be repainted under the same id; `final` = signed off. Files live in `documentation/art/…` until A0 sign-off, then in `assets/` under the same art id.
 
 | art_id | category | used by (data id, if known) | milestone | status | notes |
 |---|---|---|---|---|---|
@@ -11,20 +11,64 @@ Status: `todo` = not made yet; `wip` = delivered for testing, may be repainted u
 | head_02 | head | | A0 | wip | Repainted 2026-12-15 (a0/fixes) |
 | hair_short_01 | hair | | A0 | wip | |
 | beard_full_01 | beard | | A0 | wip | |
-| armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B) |
-| helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair. Brim cleaned 2026-12-15 (a0/fixes) |
-| weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01. Blade repainted 2026-12-15 (a0/fixes) |
-| shield_castilian_rodela_01 | shield | shield.rodela | A0/A2 | wip | Centre (146, 125) |
-| armor_body_castilian_buffcoat_01 | armor_body | | A2 | wip | Arquebusier; + _mask (G sleeves). Boots fixed (source a1b) |
-| helmet_castilian_cabasset_01 | helmet | | A2 | wip | hides_hair. Brim cleaned 2026-12-15 (a0/fixes) |
-| weapon_arquebus_01 | weapon | weapon (arquebus, DES-1) | A2 | wip | 2H; stock in the main fist, barrel over the off fist; R mask pending |
-| icon_item_espada | icon_item | weapon_espada_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
-| icon_item_arquebus | icon_item | weapon_arquebus_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
-| icon_item_rodela | icon_item | shield_castilian_rodela_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
-| icon_item_morion | icon_item | helmet_castilian_morion_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
-| icon_item_cabasset | icon_item | helmet_castilian_cabasset_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
-| icon_item_breastplate | icon_item | armor_body_castilian_breastplate_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
-| icon_item_buffcoat | icon_item | armor_body_castilian_buffcoat_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
+| armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B). Pending Castilian check (brief §6) |
+| helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair. Brim cleaned 2026-12-15 (a0/fixes). Pending Castilian check (brief §6) |
+| weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01. Blade repainted 2026-12-15 (a0/fixes). Pending Castilian check (brief §6) |
+| shield_castilian_rodela_01 | shield | shield.rodela | A0/A2 | wip | Centre (146, 125). Pending Castilian check (brief §6) |
+| armor_body_castilian_buffcoat_01 | armor_body | | A2 | wip | Arquebusier; + _mask (G sleeves). Boots fixed (source a1b). Pending Castilian check (brief §6) |
+| helmet_castilian_cabasset_01 | helmet | | A2 | wip | hides_hair. Brim cleaned 2026-12-15 (a0/fixes). Pending Castilian check (brief §6) |
+| weapon_arquebus_01 | weapon | weapon (arquebus, DES-1) | A2 | wip | 2H; stock in the main fist, barrel over the off fist; R mask pending. Pending Castilian check (brief §6) |
+| icon_item_espada | icon_item | weapon_espada_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons. Pending Castilian check (brief §6) |
+| icon_item_arquebus | icon_item | weapon_arquebus_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons. Pending Castilian check (brief §6) |
+| icon_item_rodela | icon_item | shield_castilian_rodela_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons. Pending Castilian check (brief §6) |
+| icon_item_morion | icon_item | helmet_castilian_morion_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons. Pending Castilian check (brief §6) |
+| icon_item_cabasset | icon_item | helmet_castilian_cabasset_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons. Pending Castilian check (brief §6) |
+| icon_item_breastplate | icon_item | armor_body_castilian_breastplate_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons. Pending Castilian check (brief §6) |
+| icon_item_buffcoat | icon_item | armor_body_castilian_buffcoat_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons. Pending Castilian check (brief §6) |
+| weapon_sibat_01 | weapon | weapon (1H spear, DES-1) | A2 | blocked | Tagalog brief §7.1 |
+| icon_item_sibat | icon_item | weapon_sibat_01 (worn layer) | A2 | blocked | Tagalog brief §7.1 |
+| weapon_bolo_01 | weapon | weapon (1H blade, local, DES-1) | A2 | blocked | Tagalog brief §7.2 |
+| icon_item_bolo | icon_item | weapon_bolo_01 (worn layer) | A2 | blocked | Tagalog brief §7.2 |
+| shield_tagalog_kalasag_01 | shield | shield (large, DES-1) | A2 | blocked | Tagalog brief §7.3; check size against the shield anchor |
+| icon_item_kalasag | icon_item | shield_tagalog_kalasag_01 (worn layer) | A2 | blocked | Tagalog brief §7.3 |
+| armor_body_tagalog_padded_01 | armor_body | armor (light body, DES-1) | A2 | blocked | Tagalog brief §7.4 |
+| icon_item_padded | icon_item | armor_body_tagalog_padded_01 (worn layer) | A2 | blocked | Tagalog brief §7.4 |
+| helmet_tagalog_putong_01 | helmet | armor (light head, DES-1) | A2 | blocked | Tagalog brief §7.5; hides_hair from the brief |
+| icon_item_putong | icon_item | helmet_tagalog_putong_01 (worn layer) | A2 | blocked | Tagalog brief §7.5 |
+| weapon_club_01 | weapon | weapon (1H blunt, DES-1) | A2 | blocked | Bandit brief §6.1 |
+| icon_item_club | icon_item | weapon_club_01 (worn layer) | A2 | blocked | Bandit brief §6.1 |
+| armor_body_bandit_rags_01 | armor_body | | A2 | blocked | Bandit brief §6.2; id proposed |
+| icon_item_rags | icon_item | armor_body_bandit_rags_01 (worn layer) | A2 | blocked | Bandit brief §6.2 |
+| helmet_bandit_rag_01 | helmet | | A2 | blocked | Bandit brief §6.3; id proposed; hides_hair from the brief |
+| icon_item_rag | icon_item | helmet_bandit_rag_01 (worn layer) | A2 | blocked | Bandit brief §6.3 |
+| creature_sigbin_body_01 | creature | Sigbin | A2 | blocked | Sigbin brief; rig parts may change (CR first) |
+| creature_sigbin_head_01 | creature | Sigbin | A2 | blocked | Sigbin brief |
+| creature_sigbin_jaw_01 | creature | Sigbin | A2 | blocked | Sigbin brief |
+| creature_sigbin_tail_01 | creature | Sigbin | A2 | blocked | Sigbin brief; may be dropped |
+| creature_sigbin_legs_front_01 | creature | Sigbin | A2 | blocked | Sigbin brief |
+| creature_sigbin_legs_back_01 | creature | Sigbin | A2 | blocked | Sigbin brief |
+| creature_sigbin_rig | rig json | Sigbin | A2 | blocked | Sigbin brief §3–§4 (parts, pivots, facing) |
+| weapon_pike_01 | weapon | weapon (pike, DES-1) | A1+ | blocked | Castilian brief §7.1 |
+| icon_item_pike | icon_item | weapon_pike_01 (worn layer) | A1+ | blocked | Castilian brief §7.1 |
 | fx_slash_01 | fx | skills with damage_type cut | A0 | wip | Code-built; repaint |
 | tile_grassland_01 | tile | biome.grassland | A0 | wip | Code-built; repaint |
 | skirt_grassland_01 | skirt | biome.grassland | A0 | wip | Code-built; repaint |
+
+## Tint presets (cloth colours per group, ENG-13)
+
+| Preset | Status | Source |
+|---|---|---|
+| Castilian | todo | Castilian brief §3 (current art: red / ochre) |
+| Tagalog | blocked | Tagalog brief §3 |
+| Bandit | blocked | Bandit brief §3 |
+
+## Design briefs (DES-1b)
+
+Templates are in `documentation/art/briefs/`. Design fills them in; art paints from them. Status is updated here when a brief comes back.
+
+| Brief | Template | Status | Unlocks | Priority |
+|---|---|---|---|---|
+| Tagalog polity | `DES-1b_tagalog_visual_brief_TEMPLATE.md` | Template sent 2026-12-15; waiting on design | Tagalog Spearman; sibat, bolo, kalasag, padded armour, putong (+ icons); Tagalog preset | 1 |
+| Bandits | `DES-1b_bandit_visual_brief_TEMPLATE.md` | Template sent 2026-12-15; waiting on design | Bandit Thug; club, rags, rag head cover (+ icons); bandit preset | 2 |
+| Sigbin | `DES-1b_sigbin_visual_brief_TEMPLATE.md` | Template sent 2026-12-15; waiting on design | Sigbin creature rig (6 parts + rig JSON) | 3 |
+| Castilian check | `DES-1b_castilian_visual_brief_TEMPLATE.md` | Template sent 2026-12-15; waiting on design | Sign-off or repaint of the 7 Castilian items (+ icons); pike; Castilian preset | 4 |

@@ -2,7 +2,7 @@
 
 Every equippable item has two rows: its worn layer and its `icon_item_*`. Culture details stay `PH` until design's DES-1b brief for that group confirms them.
 
-Status: `blocked` = waiting on a design brief (see the brief column below and the table at the end); `todo` = not made yet; `wip` = delivered for testing, may be repainted under the same id; `final` = signed off. Files live in `documentation/art/…` until A0 sign-off, then in `assets/` under the same art id.
+Status: `blocked` = waiting on a design brief (named in the notes column; brief status in the table at the end); `todo` = not made yet; `wip` = delivered for testing, may be repainted under the same id; `final` = signed off. Files live in `documentation/art/…` until A0 sign-off, then in `assets/` under the same art id.
 
 | art_id | category | used by (data id, if known) | milestone | status | notes |
 |---|---|---|---|---|---|

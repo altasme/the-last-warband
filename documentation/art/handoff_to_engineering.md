@@ -1,9 +1,13 @@
 # HANDOFF → Lead Engineering
 
-**From:** Lead 2D Art & Animation · **Project:** The Last Warband · **Art handoff v1.1 · 2026-12-15** (v1: 2026-12-11)
+**From:** Lead 2D Art & Animation · **Project:** The Last Warband · **Art handoff v1.3 · 2026-12-15** (v1: 2026-12-11)
 **Replies to:** `documentation/handoff/art_handoff.md` v1 (ENG-05…ENG-13)
 **Branch:** `claude/vigilant-faraday-o5b229` (art writes only to `documentation/art/` until A0 is signed off; then to `assets/`)
 
+> **What changed in v1.3 (2026-12-15, latest)**
+> - **New §8: art cost estimate and what it means for engineering's schedule.** Full 1.0 art is about **1,500 generation credits (~$125, ~12 months at the current plan)**; the MVP slice about **100–300**. Art is not the critical path: the game code is (§8.3).
+> - **More delivered (all `wip`, listed in §1):** second body `body_male_02`, heads 03–04, 2 more hair/beard styles; painted hex tiles for 5 terrains with skirts; 8 obstacles; all 5 decals; 4 effect strips (muzzle, blunt, spark, blood); a first 9-slice UI kit. Review sheets: `a0/variants/check_variants.png`, `a3/check_battlemap_v3.png`, `a3/fx/check_fx.png`, `a5/ui_kit/check_ui_kit.png`.
+>
 > **What changed in v1.2 (2026-12-15, later)**
 > - **Design brief templates sent** (DES-1b: Tagalog, Bandits, Sigbin, Castilian check). New **§7** lists what their answers may change on engineering's side: Sigbin rig parts, new art ids, helmet flags, tint presets and possible repaints of delivered Castilian items.
 >
@@ -24,6 +28,7 @@
 4. **Weapon layers include the gripping fist(s).** Skin matching needs an answer on the masks (**Q-ART-01**). The second-body test shows the mismatch is real: on the darker `body_male_02` the fists and lighter heads read slightly pale at zoom 1.5.
 5. **Nothing is in `assets/` yet.** Use the layers in `documentation/art/a0/last_test/layers/` and `documentation/art/a2/castilian_arquebusier/layers/` for your composite test. They move to `assets/` under the same art ids once CR-ART-03 is accepted.
 6. **All layers are clean-cut** (§1.1), so they are safe for trimming, atlasing, bilinear filtering, mipmaps and ETC2/ASTC compression without halos.
+7. **Cost (§8):** about 1,500 credits (~$125) for full 1.0 art, ~300 for a fully painted MVP; $0 spent so far. **Art is not the critical path; the game code is.** Art will pace its spending to your phase 1 combat prototype.
 
 ---
 
@@ -176,3 +181,31 @@ Art sent design four fill-in templates in `documentation/art/briefs/` (also link
 - **Blank answers stay `PH`.** Art may still deliver a placeholder layer so you're never blocked, marked `PH` in `asset_manifest.md`.
 
 — Lead Art
+
+## 8. Art cost estimate (2026-12-15)
+
+For planning only: these are art's estimates, not commitments, and they assume the director approves AI-assisted art (CR-ART-01). If not, none of this applies.
+
+### 8.1 Basis
+- **Generator:** Gamelabs API, **1 credit per painting** (every call so far). The $10 plan gives 120 credits a month (about $0.08 a credit). Prices may change.
+- **Spent so far:** **40 credits, all free** (two trial accounts), plus about 22 free fal Playground generations. **Cost to date: $0.** No generation has needed a retry yet; estimates still add ~25% for retries, since culture-specific and creature art will be harder.
+- **Code does the rest at no cost:** cutting, clean cut, rig fitting, tint masks, tiles, skirts, effect animation, 9-slice UI pieces and every check sheet. One painting usually becomes several delivered files.
+- **Every equippable item = 2 paintings** (worn layer + icon).
+
+### 8.2 Estimates
+
+| Target | Scope | Credits | ≈ Cost | ≈ Time at 120/month |
+|---|---|---|---|---|
+| **Spec MVP (go/no-go test, §25.1)** | Placeholders allowed; ~5 finished units | ~100 (≈40% done) | ~$5 more | 1 month |
+| **MVP with all art final** | One island, Castilian + Tagalog, Bandits, Sigbin, ~25 items | ~300 | ~$25 | ~3 months |
+| **Small launchable release** | MVP scope + store art, ~30 event illustrations, title screen, final UI | ~350–400 | ~$35 | ~3–4 months |
+| **Full 1.0** | 5 factions, 4 human hostiles, 6 creatures, BB-like base content | ~1,500 (±⅓) | ~$125 | ~12 months |
+
+Full 1.0 breakdown (before the ~25% retries): characters ~90 · items ~420 (~200 items × 2) · creatures ~100 · battle maps ~110 · overworld ~140 · effects ~30 · UI icons ~230 · event illustrations ~80 · store/key art ~15 → **~1,215, ~1,500 with retries**.
+
+### 8.3 What this means for engineering
+- **Art is not the critical path.** This repository has no game code yet; spec phases 0–5 (engine, combat, characters, company, overworld, settlements, saves, Android build) gate a playable MVP. Art for the MVP can be finished in about 3 months whenever it is needed.
+- **Art will pace itself to your build:** apart from the next month's MVP work, art plans to hold further spending until **phase 1 (hex combat prototype)** can show the paper-doll in the real engine (Q-ART-03 screenshots).
+- **Not in these numbers:** audio (music and SFX: separate budget, none started), human cultural review and paint-over, Google Play's $25 account fee and its release requirements (store listing, content rating, data-safety form, current target API level, and the closed-testing period required of new personal developer accounts: check current numbers in the Play Console).
+- **Biggest swing factors:** the director's ruling on CR-ART-01; your answer to Q-ART-01 (if the engine can't recolour skin in weapon fists, every weapon needs one painting per skin tone, adding roughly 70–140 credits); and the retry rate once Tagalog, Bandit and creature art starts.
+

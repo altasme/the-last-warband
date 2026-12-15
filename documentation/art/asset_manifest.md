@@ -8,15 +8,15 @@ Status: `todo` = not made yet; `wip` = delivered for testing, may be repainted u
 |---|---|---|---|---|---|
 | body_male_01 | body | all combat humans | A0 | wip | Painted base body; defines rig v1 (CR-ART-03) |
 | head_01 | head | | A0 | wip | |
-| head_02 | head | | A0 | wip | Too close to head_01; redo |
+| head_02 | head | | A0 | wip | Repainted 2026-12-15 (a0/fixes) |
 | hair_short_01 | hair | | A0 | wip | |
 | beard_full_01 | beard | | A0 | wip | |
 | armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B) |
-| helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair. Cleanup: hair/skin bits under brim |
-| weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01. Cleanup: notch in blade |
+| helmet_castilian_morion_01 | helmet | armor (metal head, DES-1) | A0/A2 | wip | hides_hair. Brim cleaned 2026-12-15 (a0/fixes) |
+| weapon_espada_01 | weapon | weapon (1H blade, DES-1) | A0/A2 | wip | Includes fist; R mask pending Q-ART-01. Blade repainted 2026-12-15 (a0/fixes) |
 | shield_castilian_rodela_01 | shield | shield.rodela | A0/A2 | wip | Centre (146, 125) |
 | armor_body_castilian_buffcoat_01 | armor_body | | A2 | wip | Arquebusier; + _mask (G sleeves). Boots fixed (source a1b) |
-| helmet_castilian_cabasset_01 | helmet | | A2 | wip | hides_hair. Cleanup: hair/skin bits under brim |
+| helmet_castilian_cabasset_01 | helmet | | A2 | wip | hides_hair. Brim cleaned 2026-12-15 (a0/fixes) |
 | weapon_arquebus_01 | weapon | weapon (arquebus, DES-1) | A2 | wip | 2H; stock in the main fist, barrel over the off fist; R mask pending |
 | icon_item_espada | icon_item | weapon_espada_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |
 | icon_item_arquebus | icon_item | weapon_arquebus_01 (worn layer) | A2 | wip | Separate painting (Gamelabs); a2/icons |

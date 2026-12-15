@@ -1,0 +1,7 @@
+[
+ ["New head 2, bare", ["body_male_01","head_02"]],
+ ["New head 2 + hair + beard", ["body_male_01","head_02","beard_full_01","hair_short_01"]],
+ ["Rodelero: head 2, morion (cleaned), new sword, shield", ["body_male_01","armor_body_castilian_breastplate_01","head_02","helmet_castilian_morion_01","weapon_espada_01","shield_castilian_rodela_01"]],
+ ["Arquebusier: head 1, cabasset (cleaned)", ["body_male_01","armor_body_castilian_buffcoat_01","head_01","beard_full_01","helmet_castilian_cabasset_01","weapon_arquebus_01"]],
+ ["Old head 2 (for comparison)", ["body_male_01","head_02_old"]]
+]

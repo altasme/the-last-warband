@@ -41,7 +41,7 @@
 | `tile_{cogon,rocky}_01..04`, `skirt_{cogon,rocky,rock}_01` | `a3/tiles/tiles/` | wip | **New 2026-12-15:** more terrains; `skirt_rock_01` is a cliff face for rocky hills (terrain → skirt mapping is your call) |
 | `decal_blood_01..03`, `decal_blood_pool_01`, `decal_scorch_01` | `a3/decals/sprites/` | wip | **New 2026-12-15:** pivot centre, flat on the ground (§4.2); the full decal list |
 | `obstacle_{bamboo,banana,stump}_01` | `a3/obstacles/sprites/` | wip | **New:** 8 obstacle types in all. Review: `a3/check_battlemap_v3.png` |
-| `fx_muzzle_01`, `fx_blunt_01` | `a3/fx/strips/` | wip | **New:** 8 × 256 frames, 24 fps. **`fx_muzzle_01` is anchored at the muzzle,** not the target's chest |
+| `fx_muzzle_01`, `fx_blunt_01`, `fx_spark_01`, `fx_blood_01` | `a3/fx/strips/` | wip | **New:** 8 × 256 frames, 24 fps. **`fx_muzzle_01` is anchored at the muzzle,** not the target's chest. `fx_blood_01` sprays to the right: mirror it by attack direction |
 | `ui_panel_dark_01`, `ui_panel_parchment_01`, `ui_button_01_*` (4 states), `ui_slot_01` | `a5/ui_kit/kit/` | wip | **New, early A5 test:** 9-slice PNG + JSON margins sidecar (§10). Review: `a5/ui_kit/check_ui_kit.png` |
 | `head_03`, `head_04` | `a0/variants/layers/` | wip | **New 2026-12-15:** head 3 (broad face, body 01 skin), head 4 (narrow face, body 02 skin) |
 | `hair_short_01` | `…/hair_short_01.png` | wip | |

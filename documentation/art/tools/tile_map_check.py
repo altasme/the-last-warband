@@ -1,6 +1,6 @@
 """Battle-map review sheet for painted hex tiles: an 11x7 flat-top hex map with mixed terrain,
 random tile variants, raised hexes with skirts, and paper-doll figures on hex centres.
-usage: python tile_map_check.py <tiles_dir> "<layer.png,layer.png,...>" (up to 4 figures) <out.png>"""
+usage: [OBST="obstacle.png@col,row;..."] python tile_map_check.py <tiles_dir> "<layer.png,layer.png,...>" (up to 4 figures) <out.png>"""
 import sys, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -48,13 +48,29 @@ for y, c, r, x in sorted(cells):
     canvas.alpha_composite(top,(x,y0))
     ImageDraw.Draw(canvas).polygon([(x+px,y0+py) for px,py in hexpoly], outline=(0,0,0,40))
     centres[(c,r)] = (x+88, y0+60)
-# figures: pivot (96,232) on hex centre
+# figures (pivot (96,232)) and obstacles (pivot (w/2, h-24), env OBST="png@c,r;...") on hex centres,
+# drawn back to front
+import os
+sprites = []
 for (c, r), layers in zip([(3,2),(5,3),(8,1),(6,5)], F):
     fig = Image.new("RGBA",(192,256))
     for p in layers.split(","): fig.alpha_composite(Image.open(p).convert("RGBA"))
-    cx, cy = centres[(c,r)]
-    sh = Image.new("RGBA",(192,256)); ImageDraw.Draw(sh).ellipse([60,222,132,242], fill=(0,0,0,70))
-    canvas.alpha_composite(sh,(cx-96,cy-232)); canvas.alpha_composite(fig,(cx-96,cy-232))
+    sprites.append((c, r, fig, (96, 232), True))
+for item in filter(None, os.environ.get("OBST", "").split(";")):
+    p, cr = item.split("@"); c, r = map(int, cr.split(","))
+    o = Image.open(p).convert("RGBA"); sprites.append((c, r, o, (o.width // 2, o.height - 24), False))
+for c, r, im, (px, py), shadow in sorted(sprites, key=lambda t: centres[(t[0], t[1])][1]):
+    cx, cy = centres[(c, r)]
+    if shadow:
+        sh = Image.new("RGBA",(192,256)); ImageDraw.Draw(sh).ellipse([60,222,132,242], fill=(0,0,0,70))
+        canvas.alpha_composite(sh,(cx-96,cy-232))
+    else:   # obstacle stand-in shadow, from the sprite's base width
+        al = np.asarray(im)[..., 3]; xs = np.where(al[max(0, py - 14):py].any(0))[0]
+        if len(xs):
+            w = (xs.max() - xs.min()) * 0.6; sh = Image.new("RGBA", canvas.size)
+            ImageDraw.Draw(sh).ellipse([cx - w, cy - 9, cx + w + 10, cy + 9], fill=(0, 0, 0, 70))
+            canvas.alpha_composite(sh)
+    canvas.alpha_composite(im, (cx - px, cy - py))
 d = ImageDraw.Draw(canvas)
 try: fnt = ImageFont.truetype("DejaVuSans-Bold.ttf", 26); f2 = ImageFont.truetype("DejaVuSans.ttf", 16)
 except Exception: fnt = f2 = None

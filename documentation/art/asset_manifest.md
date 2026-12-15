@@ -19,6 +19,8 @@ Status: `blocked` = waiting on a design brief (named in the notes column; brief 
 | tile_mud_01..04 | tile | combat | A3 | wip | Painted, early test (a3/tiles) |
 | tile_forest_01..04 | tile | combat | A3 | wip | Painted forest floor, early test (a3/tiles) |
 | skirt_grassland_01, skirt_mud_01, skirt_forest_01 | skirt | combat | A3 | wip | Generic soil face + terrain lip (a3/tiles) |
+| obstacle_boulder_01 | obstacle | combat | A3 | wip | 112 × 132, pivot (56,108) (a3/obstacles) |
+| obstacle_bush_01 | obstacle | combat | A3 | wip | 128 × 142, pivot (64,118) (a3/obstacles) |
 | hair_short_01 | hair | | A0 | wip | |
 | beard_full_01 | beard | | A0 | wip | |
 | armor_body_castilian_breastplate_01 | armor_body | armor (heavy metal body, DES-1) | A0/A2 | wip | + _mask (G/B). Pending Castilian check (brief §6) |

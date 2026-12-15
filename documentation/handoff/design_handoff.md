@@ -520,6 +520,8 @@ Please cover each of these, with sources where possible (or mark them `[VERIFY]`
 
 **Order of need:** Tagalog polity, then Bandits, then Sigbin, then a Castilian check of the existing kit.
 
+**Fill-in template for the Tagalog brief:** `documentation/art/briefs/DES-1b_tagalog_visual_brief_TEMPLATE.md` (added 2026-12-15). It lists what each answer unlocks and has an item sheet for every Tagalog art id.
+
 ### 10.3 Proposed art ids for the DES-1 items
 Put these in each item's `art` field. Design owns the item ids, names and numbers. Art owns these ids. If you rename an item, its art id stays the same.
 

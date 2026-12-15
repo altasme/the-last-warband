@@ -11,6 +11,9 @@ canvas width a multiple of 16, height ≤ 384, **pivot (width/2, height − 24)*
 | `obstacle_rocks_01` | 96 × 100 | (48, 76) | 68 px (knee high) | `source/rocks.png` |
 | `obstacle_tree_01` | 240 × 332 | (120, 308) | 300 px (small broadleaf tree) | `source/tree.png` |
 | `obstacle_log_01` | 144 × 112 | (72, 88) | 80 px (fallen trunk with ferns) | `source/log.png` |
+| `obstacle_bamboo_01` | 224 × 372 | (112, 348) | 340 px (bamboo clump) | `source/bamboo.png` |
+| `obstacle_banana_01` | 224 × 302 | (112, 278) | 270 px (wild banana plant) | `source/banana.png` |
+| `obstacle_stump_01` | 80 × 96 | (40, 72) | 64 px (cut stump) | `source/stump.png` |
 
 **Check:** `../check_battlemap.png` (zoom 1.0) and `../check_battlemap_z075.png` (0.75): the tile
 test map with both obstacles placed on hex centres, drawn back to front with the figures.
@@ -34,4 +37,4 @@ Prompts (after the shared text):
 - tree: "A small tropical broadleaf tree about twice a man's height, gnarled dark trunk, dense rounded dark green canopy with lighter leaf highlights, a few exposed roots at the base."
 - log: "A fallen tree trunk lying on its side, about knee high, broken jagged end on one side, rough dark bark, moss and a few small ferns growing on it, seen lengthwise."
 
-The handoff asks for about 8 obstacles in A3: 5 done. Huts, palisades and ruins wait on the briefs.
+The handoff asks for about 8 obstacles in A3: **8 done** (check: `../check_battlemap_v3.png`). Huts, palisades and ruins wait on the briefs.

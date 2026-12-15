@@ -27,7 +27,15 @@ Status: `blocked` = waiting on a design brief (named in the notes column; brief 
 | tile_cogon_01..04, skirt_cogon_01 | tile/skirt | combat | A3 | wip | Tall cogon grass (a3/tiles) |
 | tile_rocky_01..04, skirt_rocky_01 | tile/skirt | combat | A3 | wip | Stone slabs and gravel (a3/tiles) |
 | skirt_rock_01 | skirt | combat | A3 | wip | Cliff face for rocky hills (a3/tiles) |
-| decal_blood_01 | decal | combat | A3 | wip | 128 × 64 (a3/decals); blood_02..03 and blood_pool_01 todo |
+| decal_blood_01 | decal | combat | A3 | wip | 128 × 64 (a3/decals) |
+| decal_blood_02, decal_blood_03 | decal | combat | A3 | wip | 128 × 64 (a3/decals) |
+| decal_blood_pool_01 | decal | combat | A3 | wip | 160 × 80, death pool (a3/decals) |
+| obstacle_bamboo_01, obstacle_banana_01, obstacle_stump_01 | obstacle | combat | A3 | wip | 8 obstacle types now (a3/obstacles) |
+| fx_muzzle_01 | fx | combat | A3 | wip | 8 frames; anchor = muzzle (a3/fx) |
+| fx_blunt_01 | fx | combat | A3 | wip | 8 frames; anchor = target chest (a3/fx) |
+| ui_panel_dark_01, ui_panel_parchment_01 | ui | all | A5 | wip | 9-slice 256 × 256, margins 24 (a5/ui_kit) |
+| ui_button_01_{normal,pressed,disabled,selected} | ui | all | A5 | wip | 9-slice 192 × 128, margins 28 (a5/ui_kit) |
+| ui_slot_01 | ui | all | A5 | wip | 9-slice 128 × 128, margins 20 (a5/ui_kit) |
 | decal_scorch_01 | decal | combat | A3 | wip | 128 × 64 (a3/decals) |
 | hair_short_01 | hair | | A0 | wip | |
 | beard_full_01 | beard | | A0 | wip | |

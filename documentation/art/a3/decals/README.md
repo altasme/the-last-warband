@@ -9,6 +9,8 @@ scorch = charcoal/brown soot + embers), removes green, and squashes it to the gr
 |---|---|---|
 | `decal_blood_01` | 128 × 64 | `source/blood.png` |
 | `decal_scorch_01` | 128 × 64 | `source/scorch.png` |
+| `decal_blood_02` | 128 × 64 | `source/blood2.png` (flung streak) |
+| `decal_blood_03` | 128 × 64 | `source/blood3.png` (small splash) |
+| `decal_blood_pool_01` | 160 × 80 | `source/bloodpool.png` (death pool) |
 
-Still to make per the handoff: `decal_blood_02..03` (128 × 64) and `decal_blood_pool_01` (160 × 80, death).
-Check: `../check_battlemap_v2.png`.
+All five decals in the handoff list are done. Check: `../check_battlemap_v3.png`.

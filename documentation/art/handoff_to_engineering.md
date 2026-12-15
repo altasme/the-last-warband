@@ -1,8 +1,15 @@
 # HANDOFF → Lead Engineering
 
-**From:** Lead 2D Art & Animation · **Project:** The Last Warband · **Art handoff v1 · 2026-12-11**
+**From:** Lead 2D Art & Animation · **Project:** The Last Warband · **Art handoff v1.1 · 2026-12-15** (v1: 2026-12-11)
 **Replies to:** `documentation/handoff/art_handoff.md` v1 (ENG-05…ENG-13)
 **Branch:** `claude/vigilant-faraday-o5b229` (art writes only to `documentation/art/` until A0 is signed off; then to `assets/`)
+
+> **What changed in v1.1 (2026-12-15)**
+> - **Every Castilian layer has been re-cut clean** (§1.1): one solid piece each, opaque inside, a thin soft edge, no specks, pinholes or green fringe. Replace any copies you pulled before 2026-12-15.
+> - **Fixed:** the notch in the `weapon_espada_01` blade, and hair/skin under both helmet brims. **`head_02` repainted** as a clearly different face.
+> - **A2 Arquebusier delivered:** `armor_body_castilian_buffcoat_01` (+ mask), `helmet_castilian_cabasset_01` (+ json), `weapon_arquebus_01` (2H).
+> - **Item icons delivered** for the Castilian kit (7 × `icon_item_*`, §1.2). Every equippable item now ships as **two assets**: the worn layer and a separately painted icon.
+> - Current review sheet: `a0/fixes/check_clean_cut.png`. Older check sheets show the layers before the clean cut.
 
 ---
 
@@ -12,33 +19,67 @@
 2. **The anchors must move before the rig locks:** see **CR-ART-03** in `change_requests.md`. Please regenerate the rig template from it and answer in `decisions.md`.
 3. **The art method is AI-assisted,** pending director approval (**CR-ART-01**). Every body and item is painted onto the **same base body in the same pose**, and the layer is the difference. That's what guarantees every item fits every body.
 4. **Weapon layers include the gripping fist(s).** Skin matching needs an answer on the masks (**Q-ART-01**).
-5. **Nothing is in `assets/` yet.** Use the A0 layers in `documentation/art/a0/last_test/layers/` for your composite test. They move to `assets/` under the same art ids once CR-ART-03 is accepted.
+5. **Nothing is in `assets/` yet.** Use the layers in `documentation/art/a0/last_test/layers/` and `documentation/art/a2/castilian_arquebusier/layers/` for your composite test. They move to `assets/` under the same art ids once CR-ART-03 is accepted.
+6. **All layers are clean-cut** (§1.1), so they are safe for trimming, atlasing, bilinear filtering, mipmaps and ETC2/ASTC compression without halos.
 
 ---
 
-## 1. What you're getting (A0)
+## 1. What you're getting (A0 + A2 Castilians)
 
 | Art id | File | Status | Notes |
 |---|---|---|---|
 | `body_male_01` | `a0/last_test/layers/body_male_01.png` | wip | Painted base body, guard stance, warm-brown skin |
 | `head_01` | `…/head_01.png` | wip | Weathered man, bald (hair is a separate layer) |
-| `head_02` | `…/head_02.png` | wip | Older variant. Too similar to head_01; will be redone |
+| `head_02` | `…/head_02.png` | wip | **Repainted 2026-12-15:** younger, round face, scar. Bald; works with the shared hair and beard |
 | `hair_short_01` | `…/hair_short_01.png` | wip | |
 | `beard_full_01` | `…/beard_full_01.png` | wip | |
 | `armor_body_castilian_breastplate_01` | `…/armor_body_castilian_breastplate_01.png` | wip | + `_mask.png` (G = red cloth, B = ochre trim) |
-| `helmet_castilian_morion_01` | `…/helmet_castilian_morion_01.png` | wip | + `.json` `{"hides_hair": true, "hides_beard": false}` |
-| `weapon_espada_01` | `…/weapon_espada_01.png` | wip | 1H; **includes the gripping fist** |
+| `helmet_castilian_morion_01` | `…/helmet_castilian_morion_01.png` | wip | + `.json` `{"hides_hair": true, "hides_beard": false}`. Brim cleaned 2026-12-15 |
+| `weapon_espada_01` | `…/weapon_espada_01.png` | wip | 1H; **includes the gripping fist**. Blade repainted 2026-12-15 (no notch) |
 | `shield_castilian_rodela_01` | `…/shield_castilian_rodela_01.png` | wip | Centre (146, 125); grip at the off-hand grip |
+| `armor_body_castilian_buffcoat_01` | `a2/castilian_arquebusier/layers/armor_body_castilian_buffcoat_01.png` | wip | + `_mask.png` (G = red sleeves). Covers the feet (boots) |
+| `helmet_castilian_cabasset_01` | `a2/…/layers/helmet_castilian_cabasset_01.png` | wip | + `.json` `{"hides_hair": true, "hides_beard": false}` |
+| `weapon_arquebus_01` | `a2/…/layers/weapon_arquebus_01.png` | wip | **2H**: stock in the main-hand fist, barrel over the off-hand fist; **includes both fists**. Drop the shield when equipped |
 | `fx_slash_01` | `a0/env_fx/fx_slash_01.png` | wip | 8 × 256 frames, 24 fps; code-built, will be repainted |
 | `tile_grassland_01` | `a0/env_fx/tile_grassland_01.png` | wip | 176 × 120 with bleed; code-built, will be repainted |
 | `skirt_grassland_01` | `a0/env_fx/skirt_grassland_01.png` | wip | 176 × 32; code-built, will be repainted |
 
-**Not yet delivered from the A0 list:**
-
-- **2H weapon.** `weapon_arquebus_01` is being made now (A2 Arquebusier, `a2/castilian_arquebusier/`).
-- **Tint mask (R).** Only G/B exist; R depends on Q-ART-01.
+**Not yet delivered from the A0 list:** the **R (skin) tint mask**. Only G/B exist; R depends on Q-ART-01.
 
 All files: PNG, 32-bit RGBA, sRGB, straight alpha, full 192 × 256 canvas (not trimmed), facing right, lit from the upper left, no shadows, glow or team colour.
+
+### 1.1 Layer quality (clean cut, from v1.1)
+
+Every character layer passes `tools/finalize_layers.py` before delivery. What you can rely on:
+
+| Property | Guarantee |
+|---|---|
+| Pieces | **One connected shape per layer.** No loose specks |
+| Inside | **Fully opaque** (alpha 255). No pinholes or see-through patches |
+| Edge | A thin anti-aliased edge (about one pixel at 192 × 256). Alpha below 12 is cleared to 0 |
+| Edge colour | RGB under semi-transparent and nearby transparent pixels is **extended from the solid edge colour**, so filtering, mipmaps, premultiplication and ETC2/ASTC compression don't pull in halos |
+| Background | No green fringe (despilled twice); no baked shadow |
+| Helmets | Nothing hangs below the brim |
+| Hair / beard | No skin painted between strands, so they sit on any head |
+
+Expected exceptions: small enclosed gaps at the neck cut of the body and armour (covered by the head layer), and the beard includes the mouth area.
+Review sheet with every unit and kit mix: `a0/fixes/check_clean_cut.png`. Rebuild steps: `a0/fixes/README.md`.
+
+### 1.2 Item icons (two assets per equippable item)
+
+Every equippable item ships as **two assets**: its worn layer (above) and an **item icon** for inventory, stash, shop, loot, tooltips and equipment slots (handoff §8). Icons are separate paintings of the item alone, never cut from the worn layer.
+
+| Icon | Worn layer | File |
+|---|---|---|
+| `icon_item_espada` | `weapon_espada_01` | `a2/icons/icons/icon_item_espada.png` |
+| `icon_item_arquebus` | `weapon_arquebus_01` | `…/icon_item_arquebus.png` |
+| `icon_item_rodela` | `shield_castilian_rodela_01` | `…/icon_item_rodela.png` |
+| `icon_item_morion` | `helmet_castilian_morion_01` | `…/icon_item_morion.png` |
+| `icon_item_cabasset` | `helmet_castilian_cabasset_01` | `…/icon_item_cabasset.png` |
+| `icon_item_breastplate` | `armor_body_castilian_breastplate_01` | `…/icon_item_breastplate.png` |
+| `icon_item_buffcoat` | `armor_body_castilian_buffcoat_01` | `…/icon_item_buffcoat.png` |
+
+128 × 128 RGBA, transparent, centred with a 6 px margin, no text or frame (the UI draws slots). Names are provisional until design's item ids exist (design handoff §10.3). Slot-size check: `a2/icons/icons_check.png`.
 
 ## 2. Rig v1 (proposed; CR-ART-03)
 
@@ -82,6 +123,8 @@ All files: PNG, 32-bit RGBA, sRGB, straight alpha, full 192 × 256 canvas (not t
 
 - **Base:** one painted master character. The removal chain (`tools/extract_chain.py`) peels off the shield and weapon, then the helmet, the armor, and the hair and beard, in turn. What's left is the bare `body_male_01` plus `head_01`.
 - **New items:** each one is painted **onto the bare base** in the same pose (`tools/extract_additive.py`). The changed pixels become the item layer.
+- **Clean cut:** every layer is then finalized at 4× by `tools/finalize_layers.py` (§1.1).
+- **Generation:** images come from fal and, since 2026-12-15, the Gamelabs Studio API (`tool_tests/gamelabs/`), always as edits of our own base painting.
 - **Checks:** every delivery passes `tools/a0_check.py`, which composites all listed combinations at three zooms, facing right and mirrored, with cross-unit mixes, before it reaches you.
 - **Records:** source images and prompts are kept in `documentation/art/` for provenance (CR-ART-01).
 - **Known limits:**
@@ -94,8 +137,9 @@ All files: PNG, 32-bit RGBA, sRGB, straight alpha, full 192 × 256 canvas (not t
 | Milestone | Status |
 |---|---|
 | A0 rig test | Visual pass; waiting on CR-ART-01, CR-ART-03 and Q-ART-03 |
-| A2 Castilian Arquebusier | In progress (3 items on the base body) |
-| A2 Rodelero | Done as part of A0 |
+| A2 Castilian Arquebusier | Delivered (3 items on the base body), clean-cut |
+| A2 Castilian item icons | Delivered (7) |
+| A2 Rodelero | Done as part of A0; clean-cut and fixed 2026-12-15 |
 | A2 Tagalog Spearman, Bandit Thug | Waiting on design's DES-1b visual briefs |
 | A2 Sigbin | Waiting on the DES-1b brief; needs its own creature base |
 | A1, A3–A5 | Not started |
